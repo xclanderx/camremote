@@ -19,7 +19,7 @@ from typing import Any
 from ..core.driver import AuthError, CameraDriver, CommandRejected, NotSupported, Setting
 from ..core.params import Param
 from ..core.traffic import TrafficLog
-from . import savona, sony_extra, sony_menu
+from . import savona, sony_extra, sony_menu, sony_rules
 from .protocols import load_protocol
 
 MAX_BODY = 8_000_000
@@ -102,6 +102,7 @@ class SonyWebDriver(CameraDriver):
         self.known: list[str] = []            # propiedades de estado que la cámara admite
         self.menu: list[sony_menu.MenuItem] | None = None
         self.menu_pages: list[dict] = []
+        self.menu_senders: dict[str, str] = {}
         self.menu_images: dict[str, bytes] = {}
         self.extra = sony_extra.Extra(self.p.get("extra"))
         self.menu_keys: list[str] = []
@@ -273,6 +274,11 @@ class SonyWebDriver(CameraDriver):
             if self.menu is None:
                 self._load_menu()
             self.menu_keys = [item.key for item in self.menu or []]
+            if spec := self.p.get("timecode_set"):  # para saber si se puede fijar el time code
+                self.menu_keys += [k for k in (spec["set"], spec["mode"], spec["drop"]) if k not in self.menu_keys]
+            if self.menu_pages:  # lo que la cámara usa para decidir qué filas enseña
+                wanted = sony_rules.properties(self.menu_senders) + sony_menu.row_properties(self.menu_pages)
+                self.menu_keys += [k for k in dict.fromkeys(wanted) if k not in self.menu_keys]
             self._read_slow()
         except Exception as e:
             self.traffic.write("!!", f"{type(e).__name__}: {e}")
@@ -285,6 +291,7 @@ class SonyWebDriver(CameraDriver):
             script, converter = self._get(self.p["paths"]["menu"]), self._get(self.p["paths"]["menu_converter"])
             self.menu = sony_menu.build(script, converter, self.p["menu_sensitive"], self.p["menu_hidden"])
             self.menu_pages = sony_menu.tree(script, converter)
+            self.menu_senders = sony_menu.parse_senders(converter)
             self._load_menu_images()
         except (urllib.error.HTTPError, ValueError, IndexError, TypeError) as e:
             self.traffic.write("!!", f"menú no disponible: {type(e).__name__}: {e}")
@@ -314,8 +321,13 @@ class SonyWebDriver(CameraDriver):
         if not self.client or not self.menu_pages:
             return []
         spec = self.p.get("extra") or {}
-        return sony_menu.place(self.menu_pages, self.settings(), spec.get("menu_nodes") or {},
-                               spec.get("shooting_icons"))
+        values = {k: unit(v) for k, v in self.values.items()}
+        senders = self.menu_senders
+        return sony_menu.place(
+            self.menu_pages, self.settings(), spec.get("menu_nodes") or {}, spec.get("shooting_icons"),
+            values=values,
+            shown=lambda item, notify: sony_rules.shown(item, notify, senders, values),
+            page_shown=lambda item, notify: sony_rules.page_shown(item, notify, senders, values))
 
     def _log_state(self) -> None:
         for key in self.known:
@@ -594,6 +606,78 @@ class SonyWebDriver(CameraDriver):
         if not self._confirm(lambda: self._recording() is start, [key], self.REC_CONFIRM):
             what = "empezado a grabar" if start else "parado la grabación"
             raise CommandRejected(f"La cámara no ha {what} (estado: {self._value('rec')}).")
+
+    # ------------------------------------------------------------ time code
+    _TC = re.compile(r"^\s*(\d+)[:;.](\d+)[:;.](\d+)[:;.](\d+)\s*$")
+
+    def _tc_fps(self) -> float | None:
+        fps = _number(self._value("project_fps"))
+        return fps if fps and fps > 0 else None
+
+    def timecode_info(self) -> dict | None:
+        spec = self.p.get("timecode_set")
+        fps = self._tc_fps()
+        if not spec or fps is None or spec["set"] not in self.values or self.key("timecode") not in self.values:
+            return None
+        mode = unit(self.values.get(spec["mode"]))
+        label = next((o[0] for o in self.p["extra"]["tc_mode"]["options"] if o[1] == str(mode)), None)
+        fractional = abs(fps - round(fps)) > 0.01
+        drop = fractional and str(unit(self.values.get(spec["drop"]))) == spec["drop_value"]
+        free = str(mode) == spec["free_run"]
+        return {"mode": label, "free_run": free, "ready": free, "rate": f"{fps:g}", "fps": round(fps), "drop": drop}
+
+    def _tc_packed(self, value: tuple[int, int, int, int], info: dict) -> int:
+        """Una cifra por byte (h, min, s, cuadro), con las mismas reglas de cuadros que su pantalla."""
+        h, m, s, f = value
+        f = min(f, info["fps"] - 1)
+        fps = self._tc_fps() or 0
+        if abs(fps - 23.976) < 0.01:
+            f -= f % 4  # a 23.98 solo admite cuadros múltiplos de 4
+        if info["drop"] and s == 0 and m % 10:
+            f = max(f, 2)  # en drop frame no existen los cuadros 00 y 01
+        return h << 24 | m << 16 | s << 8 | f
+
+    def prepare_timecode(self, value: tuple[int, int, int, int]):
+        spec = self.p.get("timecode_set")
+        if not self.timecode_info():
+            raise NotSupported("time code: la cámara no lo ofrece")
+        if self._recording():
+            raise CommandRejected("No se cambia el time code mientras graba.")
+        keys = [spec["mode"], spec["set"], spec["drop"], self.key("project_fps")]
+        self.values.update(self._read_supported(keys))
+        info = self.timecode_info()
+        if not info["ready"]:  # con Preset R-Run o Regen el valor no se mantendría
+            self.set_setting(sony_extra.PREFIX + "tc_mode", spec["free_run"])
+            self.values.update(self._read_supported(keys))
+            info = self.timecode_info()
+        body = {spec["set"]: str(self._tc_packed(value, info))}
+
+        def fire():
+            self._write(body, "time code")
+
+        return fire
+
+    def timecode_offset(self, expected) -> float | None:
+        """La cámara da el time code con cuadros: se lee tras aplicar el valor y se compara con el reloj."""
+        key, fps = self.key("timecode"), self._tc_fps()
+        if fps is None:
+            return None
+        time.sleep(0.3)  # que la cámara ya haya aplicado el valor
+        deadline = time.monotonic() + 3.0
+        while time.monotonic() < deadline:
+            before = time.monotonic()
+            got = self._read_supported([key])
+            after = time.monotonic()
+            text = unit(got.get(key))
+            match = self._TC.match(text) if isinstance(text, str) else None
+            if match:
+                self.values.update(got)
+                self._publish()
+                h, m, s, f = (int(g) for g in match.groups())
+                diff = h * 3600 + m * 60 + s + f / fps - expected((before + after) / 2)
+                return (diff + 43200) % 86400 - 43200
+            time.sleep(0.05)
+        return None
 
     # ------------------------------------------------------------ todas las funciones
     def settings(self) -> list[Setting]:

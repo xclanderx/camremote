@@ -47,7 +47,15 @@
   "fps_decimal": 3333,
   "media_slots": {"media.4": "AXS A", "media.5": "AXS B", "media.1": "SxS A", "media.2": "SxS B"},
   "actions": {"awb": {"label": "Balance de blancos automático (AWB)", "process": "Camera.WhiteBalance"}},
-  "menu_sensitive": "network|wlan|wireless|format|language|clock|date|license|frequency|imager",
+  "timecode_set": {
+    "_comment": "Ajustar el time code (menú TC/Media > Manual Setting): su web envía a Timecode una cifra por byte (h, min, s, cuadro). Con TimecodeTcRunMode = 2 (Preset F-Run) el valor se mantiene; MaintenanceTimecodeDfNdf = 0 es drop frame.",
+    "set": "P.System.Menu.Timecode",
+    "mode": "P.System.Menu.TimecodeTcRunMode",
+    "free_run": "2",
+    "drop": "P.System.Menu.MaintenanceTimecodeDfNdf",
+    "drop_value": "0"
+  },
+  "menu_sensitive":"network|wlan|wireless|format|language|clock|date|license|frequency|imager",
   "menu_hidden": "password|passphrase|reset|loadnetworkdata",
   "extra": {
     "const": "/Common/javascript/Config/Const.js",

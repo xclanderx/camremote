@@ -3,7 +3,7 @@ import unittest
 from unittest import mock
 
 from camremote.core.driver import Setting
-from camremote.drivers import sony_extra, sony_menu, sony_web
+from camremote.drivers import sony_extra, sony_menu, sony_preview, sony_rules, sony_web
 from camremote.drivers.protocols import load_protocol
 from camremote.drivers.sony_web import SonyWebDriver
 
@@ -112,10 +112,129 @@ class TestSonyExtra(unittest.TestCase):
         setting = lambda name, group: Setting(name, name, group, "enum", "1", [("Uno", "1")])
         out = sony_menu.place(tree, [setting("P.Fan", "Project"), setting("x:imager_mode", "Project"),
                                      setting("x:look", "LUT / Look")], {"L3_IMAGER_MODE": "x:imager_mode"})
-        self.assertEqual([(m["number"], m["title"]) for m in out], [(1, "Shooting"), (2, "Project")])
-        self.assertEqual([(r["label"], r["setting"].name) for r in out[1]["pages"][0]["rows"]],
+        self.assertEqual([(m["number"], m["title"]) for m in out], [(2, "Project"), (1, "Shooting")])
+        self.assertEqual([(r["label"], r["setting"].name) for r in out[0]["pages"][0]["rows"]],
                          [("Imager Mode", "x:imager_mode"), ("Fan Control", "P.Fan")])
-        self.assertEqual(out[0]["pages"][0]["rows"][0]["setting"].name, "x:look")
+        self.assertEqual(out[1]["pages"][0]["rows"][0]["setting"].name, "x:look")
+
+
+class TestSonyTimecode(unittest.TestCase):
+    def driver(self, fps=25.0, mode="2", drop="1"):
+        d = SonyWebDriver.__new__(SonyWebDriver)
+        d.p = load_protocol("sony_web")
+        spec = d.p["timecode_set"]
+        d.values = {spec["set"]: "0", spec["mode"]: mode, spec["drop"]: drop, d.key("project_fps"): fps,
+                    d.key("timecode"): {"main": "08:00:00:00"}, d.key("rec"): {"main": "Standby"}}
+        d.traffic = mock.Mock()
+        return d
+
+    def test_info_reports_free_run_and_rate(self):
+        info = self.driver().timecode_info()
+        self.assertEqual((info["ready"], info["fps"], info["drop"]), (True, 25, False))
+        self.assertFalse(self.driver(mode="1").timecode_info()["ready"])
+
+    def test_one_byte_per_field_and_frame_rules(self):
+        d = self.driver()
+        self.assertEqual(d._tc_packed((1, 2, 3, 4), d.timecode_info()), 0x01020304)
+        self.assertEqual(d._tc_packed((1, 0, 0, 40), d.timecode_info()) & 0xFF, 24)   # 25 fps: 0–24
+        d = self.driver(fps=23.976)
+        self.assertEqual(d._tc_packed((1, 0, 0, 13), d.timecode_info()) & 0xFF, 12)   # múltiplos de 4
+        d = self.driver(fps=29.97, drop="0")
+        self.assertTrue(d.timecode_info()["drop"])
+        self.assertEqual(d._tc_packed((1, 1, 0, 0), d.timecode_info()) & 0xFF, 2)     # sin cuadros 00 y 01
+
+    def test_sends_the_value_to_the_camera(self):
+        d = self.driver()
+        sent = []
+        with mock.patch.object(d, "_read_supported", lambda keys: {}), mock.patch.object(d, "_write",
+                                                                                     lambda body, what: sent.append(body)):
+            d.prepare_timecode((1, 2, 3, 4))()
+        self.assertEqual(sent, [{"P.System.Menu.Timecode": str(0x01020304)}])
+
+    def test_switches_to_free_run_first(self):
+        d = self.driver(mode="1")
+        calls = []
+        with mock.patch.object(d, "_read_supported", lambda keys: {}), mock.patch.object(
+                d, "set_setting", lambda name, value: (calls.append((name, value)), d.values.update(
+                    {d.p["timecode_set"]["mode"]: value}))), mock.patch.object(d, "_write"):
+            d.prepare_timecode((1, 2, 3, 4))
+        self.assertEqual(calls, [("x:tc_mode", "2")])
+
+    def test_refuses_while_recording(self):
+        d = self.driver()
+        d.values[d.key("rec")] = {"main": "Recording"}
+        with self.assertRaises(sony_web.CommandRejected):
+            d.prepare_timecode((1, 2, 3, 4))
+
+
+class TestSonyRules(unittest.TestCase):
+    senders = {"CLIPNAMING_CAMERAID_TWO_DIGIT_ONOFF": "P.TwoDigit", "SW_AUDIO_MONITORCH": "P.Mon",
+               "PAINT_CONTROL_ONOFF": "P.Paint", "USER_BOX_SELECT": "P.Box", "USER_BOX_2_SELECT": "P.Box2",
+               "MARKER_USER_BOX_1_USER_FILE_SELECT": "P.File1"}
+
+    def shown(self, item, notify, **values):
+        return sony_rules.shown(item, notify, self.senders, {"P." + k: v for k, v in values.items()})
+
+    def test_camera_id_has_one_or_two_digits(self):
+        self.assertTrue(self.shown("L3_CAMERAID", "CAMID_SETTING", TwoDigit="0"))
+        self.assertFalse(self.shown("L3_CAMERAID_TWO_DIGIT", "CAMID_SETTING", TwoDigit="0"))
+        self.assertTrue(self.shown("L3_CAMERAID_TWO_DIGIT", "CAMID_SETTING", TwoDigit="1"))
+
+    def test_unknown_state_keeps_the_row_visible(self):
+        self.assertTrue(self.shown("L3_CAMERAID", "CAMID_SETTING"))
+        self.assertTrue(self.shown("L3_PL_LENS_DATA_INPUT", "PULLDOWN"))
+
+    def test_camera_property_hides_rows(self):
+        flag = {"P.System.Menu.PlLensDataInput.Visiable": False}
+        self.assertFalse(sony_rules.shown("L3_PL_LENS_DATA_INPUT", "PULLDOWN", self.senders, flag))
+
+    def test_paint_control_rows_and_page(self):
+        self.assertFalse(self.shown("L3_SDR_GAIN", "SDR_GAIN", Paint="0"))
+        self.assertTrue(self.shown("L3_SDR_GAIN", "SDR_GAIN", Paint="1"))
+        self.assertTrue(self.shown("L3_X", "REMOTE_CONTROL_ENABLE", Paint="0"))
+        self.assertFalse(sony_rules.page_shown("L2_USER_GAMMA", "PAINT_MENU", self.senders, {"P.Paint": 0}))
+        self.assertTrue(sony_rules.page_shown("L2_USER_GAMMA", "PAINT_MENU", self.senders, {"P.Paint": 1}))
+
+    def test_user_frame_line_rows_follow_the_selection(self):
+        self.assertTrue(self.shown("L3_USER_BOX_PRESET_ASPECT", "USER_BOX_1_PRESET", Box="1"))
+        self.assertFalse(self.shown("L3_USER_BOX_PRESET_ASPECT", "USER_BOX_1_PRESET", Box="0"))
+        self.assertFalse(self.shown("L3_USER_BOX_2_PRESET_ASPECT", "USER_BOX_2_PRESET", Box="1", Box2="0"))
+        self.assertTrue(self.shown("L3_USER_BOX_USER_FILE_1_X", "USER_BOX_FRAME_LINE_FILE_SETTING", Box="2", File1="1"))
+        self.assertFalse(self.shown("L3_USER_BOX_USER_FILE_2_X", "USER_BOX_FRAME_LINE_FILE_SETTING", Box="2", File1="1"))
+
+
+class TestSonyPreview(unittest.TestCase):
+    def test_list_shows_the_name_of_the_current_value(self):
+        attrs = [[0, "Off"], [1, "0"], [0, "On"], [1, "1"]]
+        row = {"preview": "PULLDOWN", "attrs": attrs, "props": ["p"]}
+        self.assertEqual(sony_preview.text(row, {"p": "1"}), "On")
+        self.assertIsNone(sony_preview.text(row, {"p": "9"}))
+
+    def test_bar_value_unit_and_position(self):
+        attrs = [[4, 0], [8, 0], [10, 100], [17, 3]]
+        row = {"preview": "PROGRESSBAR", "attrs": attrs, "props": ["p"]}
+        self.assertEqual(sony_preview.text(row, {"p": 41}), "41%")
+        self.assertEqual(sony_preview.bar(row, {"p": 25})["spot"], 0.25)
+
+    def test_decimals_and_sign(self):
+        attrs = [[4, 1], [8, -99], [10, 99], [13, 1]]
+        row = {"preview": "PROGRESSBAR", "attrs": attrs, "props": ["p"]}
+        self.assertEqual(sony_preview.text(row, {"p": 15}), "+1.5")
+        self.assertEqual(sony_preview.text(row, {"p": 0}), "±0.0")
+
+    def test_camera_formats(self):
+        self.assertEqual(sony_preview.text({"preview": "CAMERAID_SETTING", "props": ["p"]}, {"p": "65"}), "A")
+        self.assertEqual(sony_preview.text({"preview": "REELNUM_SETTING", "props": ["p"]}, {"p": "17"}), "017")
+        self.assertEqual(sony_preview.text({"preview": "TIMECODE_SETTING", "props": ["p"]}, {"p": 0x01020304}),
+                         "01:02:03:04")
+        self.assertEqual(sony_preview.text({"preview": "SYNC_SHIFT", "props": ["p"]}, {"p": "0"}), "0(0.000 μs)")
+
+    def test_row_kinds(self):
+        self.assertEqual(sony_preview.describe({"nav": True}, None, {})["kind"], "nav")
+        self.assertEqual(sony_preview.describe({"type": 22}, None, {})["text"], "Run")
+        self.assertEqual(sony_preview.describe({"type": 6, "preview": "PROGRESSBAR"}, None, {})["kind"], "bar")
+        self.assertTrue(sony_preview.describe({"type": 16, "preview": "ASPECT_RATIO_PIXELS", "props": ["p"]}, None,
+                                              {"p": "2.00:1"})["plain"])
 
 
 if __name__ == "__main__":

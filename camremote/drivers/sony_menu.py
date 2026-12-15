@@ -11,6 +11,8 @@ import html
 import re
 from dataclasses import dataclass
 
+from . import sony_preview
+
 _TOKEN = re.compile(r'\s+|//[^\n]*|/\*.*?\*/|("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|(-?\d+(?:\.\d+)?)|'
                     r'([A-Za-z_$][\w$.]*)|([\[\](),;])|(.)', re.S)
 ATTR_NAME, ATTR_VALUE, ATTR_NAME_EN = 0, 1, 11
@@ -164,40 +166,68 @@ def tree(menu_script: str, converter_script: str) -> list[dict]:
             if page[1].endswith("__SETINH"):
                 continue
             rows = []
+            titles_only = page[12] == "OSD_APPEARANCE"  # esta página solo lista las salidas; el resto va en subpantallas
             for node in filter(shown, nodes(page)):
                 models = node[6] if isinstance(node[6], list) and node[6] else [""]
-                rows.append({"label": _clean(node[14]), "node": node[1], "func": node[8],
-                             "key": senders.get(models[0]) if node[8] == "NORMAL" else None})
+                if titles_only and (models != [""] or not _clean(node[15])):
+                    continue
+                rows.append({"label": _clean(node[15] if titles_only else node[14]), "node": node[1], "func": node[8],
+                             "key": senders.get(models[0]) if node[8] == "NORMAL" else None,
+                             "notify": node[10], "type": node[13], "nav": titles_only, "preview": node[9],
+                             "props": [senders.get(m) for m in models if senders.get(m)],
+                             "attrs": [list(a) for a in node[4] if isinstance(a, _Node) and len(a) > 1]})
             if rows:
-                pages.append({"title": _clean(page[14]), "number": index, "rows": rows})
+                pages.append({"title": _clean(page[14]), "number": index, "rows": rows, "item": page[1],
+                              "notify": page[10], "titles_only": titles_only})
         if pages:
             out.append({"title": _clean(menu[14]), "number": number, "pages": pages, **images(menu)})
     return out
 
 
-def place(menus: list[dict], settings: list, by_node: dict[str, str], extra_icons: dict | None = None) -> list[dict]:
+def row_properties(menus: list[dict]) -> list[str]:
+    """Propiedades que hay que leer para mostrar el valor de todas las filas, sin repetir."""
+    seen: dict[str, None] = {}
+    for menu in menus:
+        for page in menu["pages"]:
+            for row in page["rows"]:
+                for key in row.get("props") or []:
+                    seen.setdefault(key)
+    return list(seen)
+
+
+def place(menus: list[dict], settings: list, by_node: dict[str, str], extra_icons: dict | None = None,
+          shown=None, page_shown=None, values: dict | None = None) -> list[dict]:
     """Pone cada ajuste en su fila. Lo que la web no tiene en su menú completo (en la cámara está en
-    «Shooting») va a un primer menú con ese nombre, para que no falte nada."""
+    «Shooting») va a un primer menú con ese nombre, para que no falte nada.
+
+    `shown(item, notify)` y `page_shown(item, notify)` dicen qué enseña la cámara ahora (ver
+    `sony_rules`); lo que oculta no se repite en «Shooting»."""
     found = {s.name: s for s in settings}
     used: set[str] = set()
     out = []
     for menu in menus:
         pages = []
         for page in menu["pages"]:
+            hidden_page = page_shown is not None and not page_shown(page.get("item", ""), page.get("notify", ""))
             rows = []
             for row in page["rows"]:
                 name = by_node.get(row["node"]) or by_node.get(row["func"]) or row["key"]
                 setting = found.get(name)
                 used.add(name) if setting is not None else None
-                rows.append({"label": row["label"], "setting": setting})
-            pages.append({**page, "rows": rows})
-        out.append({**menu, "pages": pages})
+                if hidden_page or (shown is not None and not shown(row["node"], row.get("notify", ""))):
+                    continue
+                rows.append({"label": row["label"], "setting": setting, "type": row.get("type"), "node": row["node"],
+                             **sony_preview.describe(row, setting, values or {})})
+            if rows:
+                pages.append({**page, "rows": rows})
+        if pages:
+            out.append({**menu, "pages": pages})
     rest: dict[str, list] = {}
     for s in settings:
         if s.name not in used:
             rest.setdefault(s.group, []).append({"label": s.label.split(" › ")[-1], "setting": s})
     if rest:
         pages = [{"title": title, "number": i, "rows": rows} for i, (title, rows) in enumerate(sorted(rest.items()), 1)]
-        out.insert(0, {"title": "Shooting", "number": 1, "pages": pages,
-                       **(extra_icons or {"icon": "", "selected": "", "header": ""})})
+        out.append({"title": "Shooting", "number": 1, "pages": pages,   # al final: la web de la cámara no lo tiene
+                    **(extra_icons or {"icon": "", "selected": "", "header": ""})})
     return out

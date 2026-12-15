@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -56,6 +57,17 @@ def call(secret: str, method: str, url: str, body=None, kind: str = "application
     return json.loads(text) if text else None
 
 
+def send(secret: str, url: str, f: Path) -> None:
+    """Sube un fichero grande con curl: urllib se cortaba a los ~90 s en esta red. El token va por stdin."""
+    config = (f'header = "Authorization: Bearer {secret}"\nheader = "Accept: application/vnd.github+json"\n'
+              'header = "Content-Type: application/octet-stream"\nuser-agent = "CamRemote"\n')
+    out = subprocess.run(["curl.exe" if os.name == "nt" else "curl", "-sS", "--fail", "--max-time", "1800",
+                          "-K", "-", "-X", "POST", "--data-binary", f"@{f}", url, "-o", os.devnull],
+                         input=config, capture_output=True, text=True)
+    if out.returncode:
+        raise OSError(out.stderr.replace(secret, "***").strip()[-200:] or f"curl {out.returncode}")
+
+
 def surplus(releases: list[dict], keep: int = KEEP) -> list[dict]:
     """Versiones que sobran: todas menos las `keep` de número más alto. Lo que no sea «vX.Y.Z» no se toca."""
     numbered = [r for r in releases if number(str(r.get("tag_name", "")))]
@@ -73,7 +85,8 @@ def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     tag = f"v{__version__}"
-    if any(r["tag_name"] == tag for r in releases):
+    same = [r for r in releases if r["tag_name"] == tag]
+    if any(not r["draft"] for r in same):
         raise SystemExit(f"{tag} ya está publicada: sube el número en camremote/__init__.py")
     files = [ROOT / "dist" / name for name in ASSETS]
     if missing := [f.name for f in files if not f.exists()]:
@@ -81,13 +94,26 @@ def main() -> None:
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
                           check=True).stdout.strip()
     # en borrador hasta tener todos los ficheros, para que la app no anuncie una versión a medias
-    release = call(secret, "POST", f"{API}/releases",
-                   {"tag_name": tag, "target_commitish": head, "name": f"CamRemote {__version__}",
-                    "body": sys.argv[1], "draft": True})
+    release = same[0] if same else call(
+        secret, "POST", f"{API}/releases",
+        {"tag_name": tag, "target_commitish": head, "name": f"CamRemote {__version__}",
+         "body": sys.argv[1], "draft": True})  # un borrador a medias de un intento anterior se reutiliza
     upload = release["upload_url"].split("{")[0]
     for f in files:
-        with f.open("rb") as data:
-            call(secret, "POST", f"{upload}?name={f.name}", data, "application/octet-stream", f.stat().st_size)
+        for attempt in range(1, 6):
+            done = {a["name"]: a for a in call(secret, "GET", release["url"])["assets"]}
+            if (a := done.get(f.name)) and a["state"] == "uploaded" and a["size"] == f.stat().st_size:
+                break  # ya está entero
+            if a:
+                call(secret, "DELETE", a["url"])  # restos de un envío cortado
+            try:
+                send(secret, f"{upload}?name={f.name}", f)
+                break
+            except (OSError, SystemExit) as e:  # la red del rodaje se corta: se vuelve a intentar
+                print(f"  {f.name}: intento {attempt} fallido ({str(e)[:90]})", flush=True)
+                if attempt == 5:
+                    raise SystemExit(f"No se ha podido subir {f.name}. Vuelve a ejecutar el script: sigue donde lo dejó.")
+                time.sleep(5 * attempt)
         print("subido", f.name, flush=True)
     call(secret, "PATCH", release["url"], {"draft": False, "make_latest": "true"})
     print("publicada", tag)

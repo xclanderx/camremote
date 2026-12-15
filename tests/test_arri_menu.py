@@ -1,4 +1,4 @@
-﻿import json
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -53,6 +53,55 @@ class IndirectToggles(unittest.TestCase):
         _, changes = _toggle(_Session(False), row, {"ButtonLensIrisShallLock": None})
         self.assertEqual([n for n, _ in changes], ["ButtonLensIrisShallLock"])
         self.assertIsNone(_toggle(_Session(False), row, {}))
+
+
+class _Camera:
+    """Cámara que solo declara algunas variables, con su `display` como el de la web."""
+    def __init__(self, **values):
+        self.vars = {k: {"value": v} for k, v in values.items()}
+
+    def display(self, name):
+        v = self.vars.get(name, {}).get("value")
+        return v if isinstance(v, str) else None
+
+
+def _sess(**values):
+    return type("S", (), {"state": type("St", (), {"connected": True})(), "driver": _Camera(**values)})()
+
+
+class RowsFollowTheCamera(unittest.TestCase):
+    def test_toggle_the_camera_does_not_declare_is_deduced_from_its_targets(self):
+        sess = _sess(MvfTouchLock=True, ButtonLensIrisShallLock=True, ButtonLensRETShallLock=False)
+        state, changes = _toggle(sess, {"var": "IsMvfTouchUnlocked"}, {"MvfTouchLock": None})
+        self.assertFalse(state)  # bloqueada -> no está desbloqueada
+        self.assertEqual(changes, [("MvfTouchLock", False)])
+        state, _ = _toggle(sess, {"var": "ButtonsLensAllShallLock"},
+                           {"ButtonLensIrisShallLock": None, "ButtonLensRETShallLock": None})
+        self.assertFalse(state)  # no todos bloqueados
+
+    def test_hides_rows_whose_variable_the_camera_lacks(self):
+        from camremote.ui.arri_menu import shown_rows, visible
+        sess = _sess(EVFPeakingIsOn=True, SensorFormatName="x")
+        page = {"rows": [{"label": "a", "var": "EVFPeakingIsOn"}, {"label": "b", "var": "SDI1PeakingIsOn"},
+                         {"label": "c", "target": "p"}, {"label": "d", "var": "ButtonsLensAllShallLock"},
+                         {"label": "e", "vars": ["LensName"]}]}
+        self.assertEqual([r["label"] for r in shown_rows(sess, page)], ["a", "c", "e"])
+        self.assertTrue(visible(sess, {"var": "SDI1PeakingIsOn", "target": "x"}))
+        offline = type("S", (), {"state": type("St", (), {"connected": False})(), "driver": _Camera()})()
+        self.assertEqual(len(shown_rows(offline, page)), 5)  # sin conexión se ve el árbol entero
+
+    def test_text_built_from_several_variables(self):
+        from camremote.ui.arri_menu import ArriMenu
+        sess = _sess(LDAActiveVendor="Cooke", LDAActiveModel="S7/i", LDAActiveScaleClass="", LensName="")
+        value = lambda row: ArriMenu._value(None, sess, row, {})[1]
+        self.assertEqual(value({"vars": ["LDAActiveVendor", "LDAActiveModel", "LDAActiveScaleClass"]}), "Cooke S7/i")
+        self.assertEqual(value({"vars": ["LensName", "LDAActiveModel"], "first": True}), "S7/i")
+        self.assertEqual(value({"vars": ["LensName"]}), "")
+
+    def test_ptp_and_lens_info_rows_are_bound(self):
+        rows = {(p["title"], r["label"]): r for p in load_menu("alexa35")["pages"].values() for r in p["rows"]}
+        self.assertEqual(rows[("PTP", "Status")]["var"], "PTPStatus")
+        self.assertEqual(rows[("Lens Info", "Model")]["vars"], ["LensName"])
 
 
 class EnumTables(unittest.TestCase):

@@ -1,5 +1,5 @@
 {
- "_source": "Web de control de una ALEXA 35, 2026-12-10",
+ "_source": "Web de control de una ALEXA 35, 2026-12-10 · variables de filas de solo texto leídas de los controladores de la web (2026-12-15) · filas de Lens Info con las variables de su controlador (nombre, número de serie, extensor)",
  "root": "000_Menu_root",
  "pages": {
   "000_Menu_root": {
@@ -963,22 +963,40 @@
     {
      "label": "Lens Type",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "vars": [
+      "LDAActiveVendor",
+      "LDAActiveModel",
+      "LDAActiveScaleClass"
+     ]
     },
     {
      "label": "Model",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "vars": [
+      "LensName"
+     ],
+     "first": true
     },
     {
      "label": "Serial No.",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "vars": [
+      "LDAActiveSerialNo",
+      "LensSerialNumberString"
+     ],
+     "first": true
     },
     {
      "label": "Extender",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "vars": [
+      "LDSConverterDescrShort"
+     ],
+     "first": true
     },
     {
      "label": "Filter/Diopter",
@@ -1496,22 +1514,26 @@
     {
      "label": "Status",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "var": "PTPStatus"
     },
     {
      "label": "Current Offset",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "var": "PTPCurrentOffset"
     },
     {
      "label": "Max. Offset",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "var": "PTPMaxOffset"
     },
     {
      "label": "Min. Offset",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "var": "PTPMinOffset"
     }
    ]
   },

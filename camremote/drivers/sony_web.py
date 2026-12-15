@@ -19,7 +19,7 @@ from typing import Any
 from ..core.driver import AuthError, CameraDriver, CommandRejected, NotSupported, Setting
 from ..core.params import Param
 from ..core.traffic import TrafficLog
-from . import savona, sony_extra, sony_menu, sony_rules
+from . import savona, sony_extra, sony_menu, sony_play, sony_rules
 from .protocols import load_protocol
 
 MAX_BODY = 8_000_000
@@ -104,6 +104,7 @@ class SonyWebDriver(CameraDriver):
         self.menu_pages: list[dict] = []
         self.menu_senders: dict[str, str] = {}
         self.menu_images: dict[str, bytes] = {}
+        self.play_images: dict[str, bytes] = {}   # iconos de la pantalla PLAYER
         self.extra = sony_extra.Extra(self.p.get("extra"))
         self.menu_keys: list[str] = []
         self.wb_types: dict[tuple, str] = {}  # (temperatura, tinte) guardados en la cámara -> tipo
@@ -268,6 +269,8 @@ class SonyWebDriver(CameraDriver):
             self._open_channel()
             state_keys = [v for n, v in self.p["keys"].items()
                           if n != "keepalive" and not n.endswith("_list")]
+            if spec := self.p.get("playback"):  # lo que enseña la pantalla PLAYER
+                state_keys += [k for k in sony_play.keys(spec) if k not in state_keys]
             before = time.monotonic()
             self.values = self._read_supported(state_keys)
             self._observe_clock(before, time.monotonic())
@@ -283,6 +286,7 @@ class SonyWebDriver(CameraDriver):
                 wanted = sony_rules.properties(self.menu_senders) + sony_menu.row_properties(self.menu_pages)
                 self.menu_keys += [k for k in dict.fromkeys(wanted) if k not in self.menu_keys]
             self._read_slow()
+            self._load_play_images()
         except Exception as e:
             self.traffic.write("!!", f"{type(e).__name__}: {e}")
             raise
@@ -758,12 +762,84 @@ class SonyWebDriver(CameraDriver):
                                   "pantalla o que no esté disponible con su configuración actual.")
         self._read_slow()  # un cambio de modo altera las listas de lo demás
 
+    # ------------------------------------------------------------ PLAYER
+    def _load_play_images(self) -> None:
+        """Iconos de la pantalla PLAYER, leídos de la propia cámara (sin ellos se ve con texto)."""
+        spec = self.p.get("playback")
+        if not spec:
+            return
+        names = [sony_play.button_icon(b["icon"], on) for b in spec["buttons"] for on in (True, False)]
+        names += [sony_play.ICON.format(n) for n in ("pause_small", "play_small", "playng", "call_small", "slot_A", "slot_B")]
+        names += [sony_play.ICON.format(f"{d}_x{n}_small") for d in ("ffwd", "frev") for n in (2, 4, 8, 16, 32)]
+        for name in names:
+            if name in self.play_images:
+                continue
+            try:
+                data = self._get_bytes(spec["images"] + name)
+            except (urllib.error.HTTPError, OSError):
+                continue
+            if data.startswith(b"\x89PNG"):
+                self.play_images[name] = data
+
+    def play_screen(self) -> dict | None:
+        """La pantalla PLAYER como la enseña la cámara; None si esta no la ofrece."""
+        spec = self.p.get("playback")
+        if not spec or not self.client or not any(v in self.values for v in spec["keys"].values()):
+            return None
+        raw = {spec["keys"][n] for n in spec.get("raw", [])}
+        values = {k: (v if k in raw else unit(v)) for k, v in self.values.items()}
+        out = sony_play.screen(spec, values, self.p["media_slots"], self._value("timecode"))
+        out["buttons"] = [{**b, "enabled": out["buttons"].get(b["id"], False)} for b in spec["buttons"]]
+        return out
+
+    def info(self) -> list[tuple[str, list[tuple[str, str]]]]:
+        screen = self.play_screen() if self.client else None
+        if not screen:
+            return []
+        rows = [("Clip", screen["clip"] or "—"),
+                ("Posición", f"{screen['number']} / {screen['total']}" if screen["has_clips"] else "Sin clips"),
+                ("Formato", screen["format"] or "—"), ("Imágenes por segundo", screen["fps"] or "—"),
+                ("Protegido", "Sí" if screen["protected"] else "No")]
+        if screen["media"]:
+            rows.append(("Tarjeta", f"{screen['media']['type']} {screen['media']['slot']}"))
+        return [("Reproducción", rows)]
+
+    def playback_actions(self) -> list[tuple[str, str]]:
+        spec = self.p.get("playback")
+        return [(b["id"], b["label"]) for b in spec["buttons"]] if spec and self.play_screen() else []
+
+    def playback_status(self) -> dict | None:
+        screen = self.play_screen()
+        if not screen or not screen["has_clips"]:
+            return None
+        return {"index": int(screen["number"]), "total": int(screen["total"]), "name": screen["clip"],
+                "percent": round(screen["percent"]), "playing": screen["playing"], "clips": []}
+
+    def _play_key(self, name: str) -> None:
+        spec = self.p["playback"]
+        button = next(b for b in spec["buttons"] if b["id"] == name)
+        if self._recording():
+            raise CommandRejected("No se reproduce mientras la cámara graba.")
+        if not self.play_screen()["buttons"][[b["id"] for b in spec["buttons"]].index(name)]["enabled"]:
+            raise CommandRejected(f"«{button['label']}» no está disponible ahora en la cámara.")
+        self.traffic.write(">>", f'Button.SendKeys ["{button["key"]}"]', button["label"])
+        try:
+            reply = self._request("Button.SendKeys", [[button["key"]]])
+        except savona.SavonaError as e:
+            raise CommandRejected(f"La cámara ha rechazado «{button['label']}» ({e}).") from None
+        self.traffic.write("<<", json.dumps(reply, default=str)[:300])
+        time.sleep(0.4)  # la cámara tarda un instante en cambiar de estado
+        self.values.update(self._read_supported(sony_play.keys(spec)))
+        self._publish()
+
     def actions(self) -> dict[str, str]:
         if self.key("wb_mode") not in self.values:
             return {}
         return {name: spec["label"] for name, spec in self.p["actions"].items()}
 
     def run_action(self, name: str) -> None:
+        if name in {b["id"] for b in self.p.get("playback", {}).get("buttons", [])}:
+            return self._play_key(name)
         if name not in self.actions():
             raise NotSupported(f"{name}: la cámara no ofrece esta orden")
         spec = self.p["actions"][name]

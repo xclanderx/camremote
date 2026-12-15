@@ -92,11 +92,33 @@ def _toggle(sess: CameraSession, row: dict, settings: dict) -> tuple[bool, list[
         return None
     targets, inverted = spec
     names = [n for n in targets if n in settings]
-    entry = getattr(sess.driver, "vars", {}).get(row["var"])
-    if not names or not entry:
+    declared = getattr(sess.driver, "vars", {})
+    if not names:
         return None
-    state = bool(entry.get("value"))
+    if entry := declared.get(row["var"]):
+        state = bool(entry.get("value"))
+    else:  # la cámara no declara la casilla: se deduce de las variables que sí escribe
+        values = [bool(declared[n].get("value")) for n in names if n in declared]
+        if not values:
+            return None
+        state = not any(values) if inverted else all(values)
     return state, [(n, state if inverted else not state) for n in names]
+
+
+def visible(sess: CameraSession, row: dict) -> bool:
+    """La cámara oculta las filas cuya variable no declara (otro accesorio u otra configuración)."""
+    declared = getattr(sess.driver, "vars", None)
+    var = row.get("var")
+    if (not var or not sess.state.connected or not declared or not hasattr(sess.driver, "display")
+            or row.get("target") or row.get("cmd") or row.get("push") or row.get("vars")):
+        return True
+    if any(a in declared for a in _aliases(var)):
+        return True
+    return var in TOGGLES and any(t in declared for t in TOGGLES[var][0])
+
+
+def shown_rows(sess: CameraSession, page: dict) -> list[dict]:
+    return [r for r in page["rows"] if visible(sess, r)]
 
 
 class ArriMenu:
@@ -125,6 +147,10 @@ class ArriMenu:
 
     def _value(self, sess: CameraSession, row: dict, settings: dict) -> tuple[Setting | None, str]:
         var = row.get("var")
+        if (names := row.get("vars")) and sess.state.connected:  # texto que la cámara arma con varias variables
+            read = getattr(sess.driver, "display", None)
+            parts = [p for n in names if read and (p := (read(n) or "").strip())]
+            return None, (parts[0] if row.get("first") else " ".join(parts)) if parts else ""
         if not var or not sess.state.connected:
             return None, ""
         for name in _aliases(var):
@@ -143,7 +169,7 @@ class ArriMenu:
         settings = self._settings(sess)
         return tuple(self._value(sess, row, settings)[1]
                      for pid in self._path(sess.config.id, menu)
-                     for row in menu["pages"][pid]["rows"])
+                     for row in shown_rows(sess, menu["pages"][pid]))
 
     # ------------------------------------------------------------ dibujo
     def build(self, sess: CameraSession, model_id: str, available: float) -> ft.Control:
@@ -211,7 +237,7 @@ class ArriMenu:
                                    weight=ft.FontWeight.W_600, max_lines=1, expand=True)], spacing=4),
             height=HEADER * s, width=width, bgcolor=DARK, padding=ft.Padding.only(left=20 * s if not back else 4))
         rows = []
-        for n, row in enumerate(page["rows"]):
+        for n, row in enumerate(shown_rows(sess, page)):
             setting, text = self._value(sess, row, settings)
             target = row.get("target")
             toggle = _toggle(sess, row, settings)
@@ -254,7 +280,7 @@ class ArriMenu:
         page = pages[pid]
         s = min(1.8, available / 400)
         rows = []
-        for n, row in enumerate(page["rows"]):
+        for n, row in enumerate(shown_rows(sess, page)):
             setting, text = self._value(sess, row, settings)
             target = row.get("target")
             selected = self.marks.get((cid, pid)) == f"{n}"
@@ -293,7 +319,7 @@ class ArriMenu:
         width, deeper = (W - MINI_SIDE) * s, len(path) > 1
         cursor = self.marks.get((cid, pid), "0")  # la cámara siempre tiene una fila bajo el cursor
         rows = []
-        for n, row in enumerate(page["rows"]):
+        for n, row in enumerate(shown_rows(sess, page)):
             setting, text = self._value(sess, row, settings)
             target = row.get("target")
             toggle = _toggle(sess, row, settings)

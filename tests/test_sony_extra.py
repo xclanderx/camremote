@@ -2,7 +2,7 @@
 import unittest
 from unittest import mock
 
-from camremote.core.driver import Setting
+from camremote.core.driver import CommandRejected, Setting
 from camremote.drivers import sony_extra, sony_menu, sony_preview, sony_rules, sony_web
 from camremote.drivers.protocols import load_protocol
 from camremote.drivers.sony_web import SonyWebDriver
@@ -254,3 +254,65 @@ class TestSonyPreview(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSonyPlayer(unittest.TestCase):
+    def driver(self, status="Standby", total=3, position=2, speed=0.0, recording=None):
+        d = SonyWebDriver.__new__(SonyWebDriver)
+        d.p = load_protocol("sony_web")
+        k = d.p["playback"]["keys"]
+        d.values = {k["status"]: {"main": status}, k["speed"]: {"main": speed}, k["clip"]: {"main": "A017C005\x00"},
+                    k["total"]: {"main": total}, k["position"]: {"main": position}, k["fps"]: {"main": "59.94"},
+                    k["codec"]: {"main": "Unknown", "sub": "Unknown"}, k["width"]: {"main": 0}, k["height"]: {"main": 0},
+                    k["bitrate"]: {"main": 100}, k["protected"]: {"main": False}, k["subclip"]: {"main": False},
+                    k["flag"]: {"main": "ClipFlagNone"}, k["playable"]: {"selectClip": True},
+                    k["storage"]: {"player": ["media.4"], "recorder": ["media.4"]},
+                    k["write_protected"]: {"media.4": False},
+                    d.key("rec"): {"main": recording or status}, d.key("timecode"): {"main": "15:22:30:10"}}
+        d.traffic, d.client, d._publish = mock.Mock(), mock.Mock(), mock.Mock()
+        d._read_supported = lambda keys: {}
+        d._request = mock.Mock(return_value={})
+        return d
+
+    def test_screen_follows_the_camera(self):
+        screen = self.driver().play_screen()
+        self.assertEqual((screen["clip"], screen["number"], screen["total"], screen["fps"]), ("A017C005", "002", "003", "59.94"))
+        self.assertEqual(screen["media"], {"type": "AXS", "slot": "A", "protect": False})
+        self.assertEqual(screen["format"], "")  # formato desconocido: no se inventa
+
+    def test_buttons_follow_playcontrol_rules(self):
+        enabled = lambda s: {b["id"]: b["enabled"] for b in s["buttons"]}
+        self.assertEqual(enabled(self.driver().play_screen()),
+                         {"Rewind": False, "PlayPause": True, "Forward": False, "Prev": True, "Stop": False, "Next": True})
+        self.assertTrue(all(enabled(self.driver("Playing", speed=1).play_screen()).values()))
+        self.assertFalse(enabled(self.driver(total=0, position=0).play_screen())["PlayPause"])
+
+    def test_status_icon_by_speed(self):
+        from camremote.drivers import sony_play
+        self.assertIsNone(sony_play.status_icon(False, 1, True))
+        self.assertIn("pause_small", sony_play.status_icon(True, 0, True))
+        self.assertIn("play_small", sony_play.status_icon(True, 1, True))
+        self.assertIn("ffwd_x4_small", sony_play.status_icon(True, 4, True))
+        self.assertIn("frev_x2_small", sony_play.status_icon(True, -2, True))
+
+    def test_button_sends_the_key_of_the_camera(self):
+        d = self.driver()
+        d.run_action("Next")
+        d._request.assert_called_once_with("Button.SendKeys", [["Next"]])
+        d._request.reset_mock()
+        d.run_action("PlayPause")
+        d._request.assert_called_once_with("Button.SendKeys", [["Play"]])
+
+    def test_disabled_button_and_recording_are_refused(self):
+        with self.assertRaises(CommandRejected):
+            self.driver().run_action("Rewind")  # en la lista de clips no vale
+        with self.assertRaises(CommandRejected):
+            self.driver("Recording").run_action("Next")
+
+    def test_info_and_status_for_the_player_tab(self):
+        d = self.driver()
+        self.assertEqual(d.playback_status()["index"], 2)
+        self.assertEqual(dict(d.info()[0][1])["Posición"], "002 / 003")
+        self.assertEqual(len(d.playback_actions()), 6)
+        self.assertIsNone(self.driver(total=0, position=0).playback_status())
+

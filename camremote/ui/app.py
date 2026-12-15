@@ -26,6 +26,7 @@ from .assistant import Assistant
 from .post import PostDialogs
 from .functions import FunctionsView
 from .venice_menu import VeniceMenu
+from .venice_player import VenicePlayer
 from .screen import camera_screen, screen_text, tabs
 from .widgets import (BG, CAMERA_COLORS, LINE, MUTED, OK_GREEN, OLD_COLORS, PANEL, PANEL_2, REC_RED, TEXT, WARN,
                       camera_icon, letter_badge, logo, model_logo, section_label, status_dot)
@@ -58,6 +59,7 @@ class CamRemoteApp:
         self.functions = FunctionsView(page)
         self.arri = ArriMenu(page, self.render, self.toast)
         self.venice = VeniceMenu(page, self.render, self.toast)
+        self.venice_player = VenicePlayer()
         self.assistant = Assistant(self, ProfileStore(DATA_HOME / "profiles"))
         self.post = PostDialogs(self, self.assistant.store)
         self._as_list: set[str] = set()  # cámaras ARRI cuyo MENU se ve como lista con buscador
@@ -167,6 +169,11 @@ class CamRemoteApp:
         playing = sess.driver.playback_status() if tab == "info" and st.connected else None
         # el porcentaje no cuenta: se actualiza en sitio, sin redibujar (un redibujo pierde los clics)
         key = (playing["index"], playing["name"], playing["playing"]) if playing else None
+        if tab == "info" and st.connected and (own := getattr(sess.driver, "play_screen", None)) and (now := own()):
+            # la pantalla PLAYER de la VENICE se redibuja entera cuando cambia algo de lo que enseña
+            key = (key, now["clip"], now["number"], now["total"], now["fps"], now["format"], now["icon"],
+                   now["media"] and tuple(now["media"].values()), tuple(b["enabled"] for b in now["buttons"]),
+                   round(now["percent"]))
         screen = self.arri.signature(sess, sess.config.model_id) if self._camera_menu(sess.config) else ()
         return (screen, st.connected, st.error, st.notice, st.revision, frozenset(st.unsupported),
                 () if in_menu else tuple(sorted((p.value, str(v)) for p, v in st.options.items())),
@@ -600,8 +607,14 @@ class CamRemoteApp:
         info = sess.driver.info() if sess.state.connected else []
         if tab == "info" and not info:
             tab = "main"
-        content = self.menu_content(sess) if tab == "menu" else \
-            self.functions.build_info(info, sess) if tab == "info" else [camera_screen(self, sess, brand.id, brand.name)]
+        own_play = getattr(sess.driver, "play_screen", None) if tab == "info" and sess.state.connected else None
+        if own_play and (screen := own_play()):
+            width = min((self.page.width or 1280) - (28 if self.narrow else 330 + 48) - 4, 640)
+            content = [self.venice_player.build(sess, screen, max(320, width), self._ref(
+                cfg.id, Param.TIMECODE, ft.Text(sess.state.values.get(Param.TIMECODE) or "--:--:--:--")))]
+        else:
+            content = self.menu_content(sess) if tab == "menu" else \
+                self.functions.build_info(info, sess) if tab == "info" else [camera_screen(self, sess, brand.id, brand.name)]
         if tab != "menu":
             content = [*self.live_panel(sess), *content]
         return ft.Container(

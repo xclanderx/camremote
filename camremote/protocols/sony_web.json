@@ -55,6 +55,42 @@
     "drop": "P.System.Menu.MaintenanceTimecodeDfNdf",
     "drop_value": "0"
   },
+  "playback": {
+    "_comment": "Pantalla PLAYER (Play.* de rmt.html). Propiedades de Converter/ClipInfoConverter.js, ClipNameConverter.js y PlayStatusConverter.js; botones de KeyConverter.js (Button.SendKeys). Iconos en /Web/images/.",
+    "images": "/Web/images/",
+    "keys": {
+      "status": "Clip.Mediabox.Status",
+      "speed": "Clip.Mediabox.Speed",
+      "clip": "Clip.Mediabox.ClipName",
+      "total": "Clip.Mediabox.AllTotalClips",
+      "position": "Clip.Mediabox.AllClipPosition",
+      "fps": "Clip.Mediabox.Video.Format.FrameRate",
+      "codec": "Clip.Mediabox.Video.Format.Encoding",
+      "width": "Clip.Mediabox.Video.Format.Width",
+      "height": "Clip.Mediabox.Video.Format.Height",
+      "bitrate": "Clip.Mediabox.Video.Format.BitRate.Value",
+      "scan": "Clip.Mediabox.Video.Format.Scanning.Format",
+      "chroma": "Clip.Mediabox.Video.Format.Chroma.Subsampling",
+      "protected": "Clip.Mediabox.ClipProtected",
+      "subclip": "Clip.Mediabox.SubClip",
+      "flag": "Clip.Mediabox.ClipFlag",
+      "playable": "Clip.Mediabox.PlaybackEnabled",
+      "mode": "Clip.Mediabox.Mode",
+      "percent": "P.System.Menu.PlaybackPositionPercentage",
+      "storage": "System.Storage",
+      "write_protected": "Storage.Media.WriteProtected"
+    },
+    "raw": ["storage", "write_protected"],
+    "playing": "Playing",
+    "buttons": [
+      {"id": "Rewind", "label": "F Rev", "key": "Rewind", "icon": "frev"},
+      {"id": "PlayPause", "label": "Play/Pause", "key": "Play", "icon": "playpause"},
+      {"id": "Forward", "label": "F Fwd", "key": "Forward", "icon": "ffwd"},
+      {"id": "Prev", "label": "Prev", "key": "Prev", "icon": "prev"},
+      {"id": "Stop", "label": "Stop/Clips", "key": "Stop", "icon": "stop"},
+      {"id": "Next", "label": "Next", "key": "Next", "icon": "next"}
+    ]
+  },
   "menu_sensitive":"network|wlan|wireless|format|language|clock|date|license|frequency|imager",
   "menu_hidden": "password|passphrase|reset|loadnetworkdata",
   "extra": {

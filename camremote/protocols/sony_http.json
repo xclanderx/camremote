@@ -1,0 +1,27 @@
+{
+  "_comment": "Control HTTP de cámaras de cine Sony (VENICE 2 / BURANO / FX6). Todo valor null está SIN VERIFICAR y el driver se niega a enviarlo. Rellenar a partir de la documentación de Sony (p. ej. Camera Remote SDK / documentación para integradores) o de capturas del tráfico de la cámara con su propio firmware. Placeholders: {host} {value}.",
+  "verified": false,
+  "scheme": "http",
+  "port": 80,
+  "auth": {"method": "digest", "user": "admin"},
+  "status": {
+    "method": "GET",
+    "path": null,
+    "format": "json",
+    "fields": {
+      "fps": null, "shutter": null, "ei": null, "wb": null, "tint": null, "nd": null,
+      "rec": null, "timecode": null, "clip": null, "media": null, "battery": null, "temp": null
+    },
+    "rec_true_values": ["Rec", "REC", "Recording", "1", "true"]
+  },
+  "set": {
+    "fps":     {"method": "GET", "path": null},
+    "shutter": {"method": "GET", "path": null},
+    "ei":      {"method": "GET", "path": null},
+    "wb":      {"method": "GET", "path": null},
+    "tint":    {"method": "GET", "path": null},
+    "nd":      {"method": "GET", "path": null}
+  },
+  "rec_start": {"method": "GET", "path": null},
+  "rec_stop":  {"method": "GET", "path": null}
+}

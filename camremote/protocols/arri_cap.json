@@ -1,0 +1,42 @@
+{
+  "_comment": "ARRI Camera Access Protocol (CAP) sobre TCP. Todo valor null está SIN VERIFICAR y el driver se niega a enviarlo. Rellenar a partir de la especificación oficial ARRI CAP (se solicita a ARRI) o de capturas verificadas. Ver .claude/agents/camera-protocol-engineer.md",
+  "verified": false,
+  "_port_note": "El puerto 7777 NO está confirmado. OBSERVADO en una ALEXA Mini LF con CAPServerIsOn=True (2026-12-09): 7777 cerrado y el puerto TCP 5055 abierto, que al conectar envía por sí solo un saludo binario de 35 bytes: 00 00 00 1b 03 00 00 87 00 04 00 00 00 04 01 0a 00 09 00 00 00 0d + texto 'ALEXA Mini LF'. Probable puerto CAP; el formato de mensajes sigue sin verificar (falta la especificación de ARRI).",
+  "port": 7777,
+  "framing": {
+    "header": [
+      {"name": "length",  "type": "u16be"},
+      {"name": "type",    "type": "u8"},
+      {"name": "msg_id",  "type": "u16be"},
+      {"name": "command", "type": "u16be"}
+    ],
+    "length_includes_header": true
+  },
+  "message_types": {"command": null, "reply": null, "event": null},
+  "variable_id_type": "u16be",
+  "auth": {"method": "password_string"},
+  "commands": {
+    "client_login": null,
+    "keep_alive": null,
+    "get_variable": null,
+    "set_variable": null,
+    "request_variables": null,
+    "variable_changed": null,
+    "rec_start": null,
+    "rec_stop": null
+  },
+  "variables": {
+    "fps":      {"id": null, "type": "f32be"},
+    "shutter":  {"id": null, "type": "f32be"},
+    "ei":       {"id": null, "type": "u32be"},
+    "wb":       {"id": null, "type": "u32be"},
+    "tint":     {"id": null, "type": "f32be"},
+    "nd":       {"id": null, "type": "u8", "enum": {"Clear": 0, "0.6": 1, "1.2": 2, "1.8": 3, "2.1": 4, "2.4": 5}},
+    "rec":      {"id": null, "type": "bool"},
+    "timecode": {"id": null, "type": "string"},
+    "clip":     {"id": null, "type": "string"},
+    "media":    {"id": null, "type": "u32be"},
+    "battery":  {"id": null, "type": "f32be"},
+    "temp":     {"id": null, "type": "f32be"}
+  }
+}

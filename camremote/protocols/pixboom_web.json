@@ -1,0 +1,47 @@
+{
+  "_comment": "PIXBOOM Spark (web de control en http://192.168.1.1, Wi-Fi propio de la cámara). VERIFICADO el 2026-12-09 leyendo el código de la propia página y el WebSocket de una Spark real: los nombres de endpoints, comandos y campos salen de ahí. La cámara solo admite UN cliente de control a la vez.",
+  "verified": true,
+  "port": 80,
+  "paths": {
+    "events": "/api/v1/events",
+    "health": "/api/v1/health",
+    "mode": "/api/v1/mode",
+    "params": "/api/v1/parameters",
+    "record": "/api/v1/recording/commands",
+    "playback": "/api/v1/playback/commands"
+  },
+  "live": {"port": 18081, "path": "/api/v1/streams/live.mjpeg", "counter": "reload"},
+  "record_profiles": {"no-pre": "Normal", "pre": "Con pre-grabación", "buf": "Con buffer"},
+  "params": {
+    "fps": {"api": "fps", "source": "fps"},
+    "shutter": {"api": "shutter", "source": "shutter"},
+    "ei": {"api": "iso", "source": "iso"},
+    "wb": {"api": "whiteBalance", "source": "whiteBalance"}
+  },
+  "settings": {
+    "resolution": {"api": "resolution", "source": "resolution", "label": "Resolución", "group": "Imagen"}
+  },
+  "record": {"start": "start_record", "stop": "stop_record", "stop_buffer": "stop_buffer"},
+  "record_actions": {
+    "start_pre": "Iniciar pre-grabación",
+    "start_buffer": "Iniciar buffer",
+    "stop_buffer": "Parar buffer"
+  },
+  "modes": {"live": "live", "playback": "playback"},
+  "playback": {
+    "labels": {
+      "PlayOpen": "Abrir reproducción",
+      "PlayPrev": "Clip anterior",
+      "PlayStepBack": "Fotograma atrás",
+      "PlayGo": "Reproducir",
+      "PlayStop": "Pausa",
+      "PlayStep": "Fotograma adelante",
+      "PlayFast": "Avance rápido",
+      "PlayNext": "Clip siguiente",
+      "PlayEnd": "Volver a directo"
+    },
+    "commands": {"play": "play", "pause": "pause", "stop": "stop", "load_clip": "load_clip", "seek": "seek",
+                 "step_forward": "step_forward", "step_backward": "step_backward", "fast_forward": "fast_forward"}
+  },
+  "timing": {"ping_seconds": 1.0, "stale_seconds": 12.0, "confirm_seconds": 4.0, "command_timeout": 13.0}
+}

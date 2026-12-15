@@ -1,0 +1,1383 @@
+{
+ "_source": "Web Remote de una ALEXA Mini real (menú MENU), 2026-12-10",
+ "style": "mini",
+ "root": "000_Menu_root",
+ "pages": {
+  "000_Menu_root": {
+   "title": "",
+   "rows": [
+    {
+     "label": "Recording",
+     "target": "100_Menu_Recording"
+    },
+    {
+     "label": "Media",
+     "target": "200_Menu_Media"
+    },
+    {
+     "label": "Monitoring",
+     "target": "300_Menu_Outputs"
+    },
+    {
+     "label": "System",
+     "target": "400_Menu_System"
+    },
+    {
+     "label": "Setup",
+     "target": "539_Menu_Setups"
+    },
+    {
+     "label": "User buttons",
+     "target": "510_Menu_User_Buttons"
+    },
+    {
+     "label": "Metadata",
+     "target": "530_Menu_User_Metadata"
+    },
+    {
+     "label": "Electronic Control System (ECS)",
+     "target": "600_Menu_WRS"
+    }
+   ]
+  },
+  "100_Menu_Recording": {
+   "title": "RECORDING",
+   "rows": [
+    {
+     "label": "Recording codec",
+     "var": "RecCodecType"
+    },
+    {
+     "label": "Resolution",
+     "var": "SensorFormat"
+    },
+    {
+     "label": "Project settings",
+     "target": "110_Menu_Recording_Project"
+    },
+    {
+     "label": "Record mode",
+     "var": "RecordingModeSet",
+     "target": "130_Menu_Recording_RecMode"
+    },
+    {
+     "label": "Rec beeper/tally",
+     "target": "437_Menu_System_Tally"
+    },
+    {
+     "label": "Prerecording max. duration",
+     "var": "PreRecordDurationSet"
+    },
+    {
+     "label": "(Currently active duration)",
+     "var": "PreRecordDurationActive"
+    },
+    {
+     "label": "Audio recording",
+     "target": "120_Menu_Recording_Audio"
+    }
+   ]
+  },
+  "200_Menu_Media": {
+   "title": "MEDIA",
+   "rows": [
+    {
+     "label": "Erase CARD"
+    },
+    {
+     "label": "Delete last clip"
+    },
+    {
+     "label": "Prepare USB medium"
+    }
+   ]
+  },
+  "300_Menu_Outputs": {
+   "title": "MONITORING",
+   "rows": [
+    {
+     "label": "EVF/Monitor",
+     "target": "310_Menu_Outputs_EVF_mon"
+    },
+    {
+     "label": "SDI",
+     "target": "320_Menu_Outputs_SDI"
+    },
+    {
+     "label": "Frame lines",
+     "target": "330_Menu_Outputs_Framelines"
+    },
+    {
+     "label": "Exposure tools",
+     "target": "340_Menu_Outputs_ExposureTools"
+    },
+    {
+     "label": "Color bars",
+     "var": "SDI1TestImageIsActive"
+    }
+   ]
+  },
+  "400_Menu_System": {
+   "title": "SYSTEM",
+   "rows": [
+    {
+     "label": "Sensor",
+     "target": "409_Menu_System_Sensor"
+    },
+    {
+     "label": "Fan mode",
+     "var": "FanMode"
+    },
+    {
+     "label": "Power",
+     "target": "410_Menu_System_Power"
+    },
+    {
+     "label": "Lens mount settings",
+     "target": "411_Menu_System_Lens_mount_settings"
+    },
+    {
+     "label": "System time + date",
+     "target": "419_Menu_System_Overview_Time_Date"
+    },
+    {
+     "label": "Buttons + display",
+     "target": "425_Menu_System_DisplayButtons"
+    },
+    {
+     "label": "Multicam",
+     "target": "420_Menu_System_Multicam"
+    },
+    {
+     "label": "Camera access protocol (CAP)",
+     "target": "4100_Menu_System_CAP"
+    },
+    {
+     "label": "Network / WiFi",
+     "target": "401_Menu_System_WiFi"
+    },
+    {
+     "label": "Licensed features"
+    },
+    {
+     "label": "Update"
+    },
+    {
+     "label": "Reset electronic horizon"
+    },
+    {
+     "label": "Language",
+     "var": "Language"
+    }
+   ]
+  },
+  "539_Menu_Setups": {
+   "title": "SETUP",
+   "rows": [
+    {
+     "label": "User setups installed",
+     "target": "550_Menu_User_Setup_Installed"
+    },
+    {
+     "label": "User setups on USB"
+    },
+    {
+     "label": "Factory reset"
+    }
+   ]
+  },
+  "510_Menu_User_Buttons": {
+   "title": "USER BUTTONS",
+   "rows": [
+    {
+     "label": "Button VF1",
+     "var": "UserButtonEVF1"
+    },
+    {
+     "label": "Button VF2",
+     "var": "UserButtonEVF2"
+    },
+    {
+     "label": "Camera user buttons",
+     "target": "511_Menu_User_Cam"
+    },
+    {
+     "label": "WCU user buttons",
+     "target": "512_Menu_User_WCU"
+    },
+    {
+     "label": "LBUS device user buttons",
+     "target": "5121_Menu_User_Master_Grips"
+    },
+    {
+     "label": "GPIO user buttons",
+     "target": "5130_Menu_User_GPIO_0"
+    },
+    {
+     "label": "ENG lens user buttons",
+     "target": "514_Menu_User_LENS"
+    }
+   ]
+  },
+  "530_Menu_User_Metadata": {
+   "title": "METADATA",
+   "rows": [
+    {
+     "label": "Production",
+     "var": "MetadataProduction"
+    },
+    {
+     "label": "Production company",
+     "var": "MetadataCompany"
+    },
+    {
+     "label": "Director",
+     "var": "MetadataDirector"
+    },
+    {
+     "label": "Cinematographer",
+     "var": "MetadataCinematographer"
+    },
+    {
+     "label": "Camera operator",
+     "var": "MetadataOperator"
+    },
+    {
+     "label": "Location",
+     "var": "MetadataLocation"
+    },
+    {
+     "label": "Scene",
+     "var": "MetadataScene"
+    },
+    {
+     "label": "Take",
+     "var": "MetadataTake"
+    },
+    {
+     "label": "User info 1",
+     "var": "MetadataUserInfo1"
+    },
+    {
+     "label": "User info 2",
+     "var": "MetadataUserInfo2"
+    }
+   ]
+  },
+  "600_Menu_WRS": {
+   "title": "ELECTRONIC CONTROL SYSTEM (ECS)",
+   "rows": [
+    {
+     "label": "Radio",
+     "var": "WRSStatus",
+     "target": "610_Menu_WRS_Radio"
+    },
+    {
+     "label": "Lens data"
+    },
+    {
+     "label": "Calibrate all motors"
+    },
+    {
+     "label": "LBUS lens motor configuration",
+     "target": "620_Menu_WRS_Motors"
+    },
+    {
+     "label": "Focus",
+     "var": "WRSFocusDirectionIsRight"
+    },
+    {
+     "label": "Iris",
+     "var": "WRSIrisDirectionIsRight"
+    },
+    {
+     "label": "Zoom",
+     "var": "WRSZoomDirectionIsRight"
+    }
+   ]
+  },
+  "110_Menu_Recording_Project": {
+   "title": "PROJECT SETTINGS",
+   "rows": [
+    {
+     "label": "Project rate",
+     "var": "ProjectRate"
+    },
+    {
+     "label": "Next reel count",
+     "var": "ReelCountNext"
+    },
+    {
+     "label": "Camera index",
+     "var": "CameraIndex"
+    },
+    {
+     "label": "Camera ID prefix",
+     "var": "CameraIDPrefix"
+    },
+    {
+     "label": "Lens squeeze factor",
+     "var": "LensSqueezeFactor"
+    }
+   ]
+  },
+  "130_Menu_Recording_RecMode": {
+   "title": "RECORD MODE",
+   "rows": [
+    {
+     "label": "Record mode",
+     "var": "RecordingModeSet"
+    },
+    {
+     "label": "Interval length"
+    },
+    {
+     "label": "Burst length",
+     "var": "RecordingModeIntervalBurstLength"
+    },
+    {
+     "label": "Duration mode",
+     "var": "RecordingModeIntervalTimerEnabled"
+    },
+    {
+     "label": "Recording duration"
+    },
+    {
+     "label": "Resulting clip length"
+    },
+    {
+     "label": "Stop motion beeper",
+     "var": "BeepOnStopMotionTrigger"
+    }
+   ]
+  },
+  "437_Menu_System_Tally": {
+   "title": "REC BEEPER/TALLY",
+   "rows": [
+    {
+     "label": "Rec start beeper",
+     "var": "BeepOnRecStart"
+    },
+    {
+     "label": "Rec stop beeper",
+     "var": "BeepOnRecStop"
+    },
+    {
+     "label": "Card full beeper",
+     "var": "BeepWhenCardFull"
+    },
+    {
+     "label": "Tally MVF-1",
+     "var": "TallyFrontIsEnabled"
+    }
+   ]
+  },
+  "120_Menu_Recording_Audio": {
+   "title": "AUDIO RECORDING",
+   "rows": [
+    {
+     "label": "Audio recording",
+     "var": "AudioIsOn"
+    },
+    {
+     "label": "Channel 1 control",
+     "var": "AudioRec1Control"
+    },
+    {
+     "label": "Channel 1 gain"
+    },
+    {
+     "label": "Channel 1 level",
+     "var": "AudioRec1LevelPeak"
+    },
+    {
+     "label": "Channel 2 control",
+     "var": "AudioRec2Control"
+    },
+    {
+     "label": "Channel 2 gain"
+    },
+    {
+     "label": "Channel 2 level",
+     "var": "AudioRec2LevelPeak"
+    },
+    {
+     "label": "Test tone",
+     "var": "AudioTestTone"
+    }
+   ]
+  },
+  "310_Menu_Outputs_EVF_mon": {
+   "title": "EVF/MONITOR",
+   "rows": [
+    {
+     "label": "Surround view",
+     "var": "EVFMonitorPathSurroundIsOn"
+    },
+    {
+     "label": "Zoom position",
+     "var": "EVFMonitorPathZoomPosMulti"
+    },
+    {
+     "label": "Anamorphic desqueeze",
+     "var": "EVFMonitorAnamorphicDesqueezeIsActive"
+    },
+    {
+     "label": "Peaking",
+     "target": "313_Menu_Outputs_EVF_peaking"
+    },
+    {
+     "label": "Settings",
+     "target": "317_Menu_Outputs_EVF_settings"
+    },
+    {
+     "label": "EVF overlays",
+     "target": "311_Menu_Outputs_EVF_overlays"
+    },
+    {
+     "label": "Monitor overlays",
+     "target": "314_Menu_Outputs_Mon_overlays"
+    }
+   ]
+  },
+  "320_Menu_Outputs_SDI": {
+   "title": "SDI",
+   "rows": [
+    {
+     "label": "SDI processing",
+     "target": "321_Menu_Outputs_SDI_processing"
+    },
+    {
+     "label": "Anamorphic desqueeze",
+     "var": "SDIAnamorphicDesqueezeIsActive"
+    },
+    {
+     "label": "SDI 1 format",
+     "var": "SDI1Format"
+    },
+    {
+     "label": "SDI 1 frame rate",
+     "var": "SDI1Framerate"
+    },
+    {
+     "label": "SDI 1 3G level",
+     "var": "SDI1_3GLevel"
+    },
+    {
+     "label": "SDI 1 image",
+     "var": "SDI1Processing"
+    },
+    {
+     "label": "SDI 2: clone SDI 1",
+     "var": "SDI2IsSDI1Clone"
+    },
+    {
+     "label": "SDI 2 format",
+     "var": "SDI2Format"
+    },
+    {
+     "label": "SDI 2 frame rate",
+     "var": "SDI2Framerate"
+    },
+    {
+     "label": "SDI 2 3G level",
+     "var": "SDI2_3GLevel"
+    },
+    {
+     "label": "SDI 2 image",
+     "var": "SDI2Processing"
+    }
+   ]
+  },
+  "330_Menu_Outputs_Framelines": {
+   "title": "FRAME LINES",
+   "rows": [
+    {
+     "label": "Frame line",
+     "var": "FramelineName",
+     "target": "332_Menu_Outputs_Framelines_installed"
+    },
+    {
+     "label": "Frame line color",
+     "var": "FramelineColor"
+    },
+    {
+     "label": "Frame line intensity",
+     "var": "FramelineOpacity"
+    },
+    {
+     "label": "User rectangles",
+     "var": "UserRectMode"
+    },
+    {
+     "label": "User rectangle 1",
+     "target": "331_Menu_Outputs_Framelines_User_Rect"
+    },
+    {
+     "label": "User rectangle 2",
+     "target": "331_Menu_Outputs_Framelines_User_Rect"
+    }
+   ]
+  },
+  "340_Menu_Outputs_ExposureTools": {
+   "title": "EXPOSURE TOOLS",
+   "rows": [
+    {
+     "label": "Select EVF/Mon. exp. tool",
+     "var": "EVFExposureTool"
+    },
+    {
+     "label": "Select SDI exp. tool",
+     "var": "SDIExposureTool"
+    },
+    {
+     "label": "False color mode",
+     "var": "FalseColorCalculation"
+    },
+    {
+     "label": "Zebra setup",
+     "target": "341_Menu_Outputs_ExposureTools_Zebra"
+    },
+    {
+     "label": "EVF waveform",
+     "var": "EVFWaveformIsOn"
+    },
+    {
+     "label": "EVF waveform size",
+     "var": "EVFWaveformSize"
+    },
+    {
+     "label": "Monitor waveform",
+     "var": "MonitorWaveformIsOn"
+    },
+    {
+     "label": "Monitor waveform size",
+     "var": "MonitorWaveformSize"
+    }
+   ]
+  },
+  "409_Menu_System_Sensor": {
+   "title": "SENSOR",
+   "rows": [
+    {
+     "label": "Image sharpness set/active",
+     "var": "SensorImageSharpness"
+    },
+    {
+     "label": "Image detail set/active",
+     "var": "SensorImageDetail"
+    },
+    {
+     "label": "Noise reduction",
+     "var": "SensorDenoise"
+    },
+    {
+     "label": "EXT sync",
+     "var": "ExtSync"
+    },
+    {
+     "label": "EXT sync camera count",
+     "var": "ExtSyncCameraCount"
+    },
+    {
+     "label": "Genlock sync",
+     "var": "Genlock"
+    },
+    {
+     "label": "Sync shift",
+     "var": "GenlockShiftToMicro"
+    },
+    {
+     "label": "Mirror image",
+     "var": "SensorImageFlip"
+    },
+    {
+     "label": "User pixel masking",
+     "target": "4091_Menu_System_Sensor_UPM"
+    }
+   ]
+  },
+  "410_Menu_System_Power": {
+   "title": "POWER",
+   "rows": [
+    {
+     "label": "BAT in warning",
+     "var": "Bat2WarnLevelVolt"
+    }
+   ]
+  },
+  "411_Menu_System_Lens_mount_settings": {
+   "title": "LENS MOUNT SETTINGS",
+   "rows": [
+    {
+     "label": "Focus unit",
+     "var": "LensUnitPreference"
+    },
+    {
+     "label": "Enable lens mount",
+     "var": "LDSIsEnabled"
+    }
+   ]
+  },
+  "419_Menu_System_Overview_Time_Date": {
+   "title": "TIME + DATE",
+   "rows": [
+    {
+     "label": "Year",
+     "var": "SystemDateYear"
+    },
+    {
+     "label": "Month",
+     "var": "SystemDateMonth"
+    },
+    {
+     "label": "Day",
+     "var": "SystemDateDay"
+    },
+    {
+     "label": "Hour",
+     "var": "SystemDateHours"
+    },
+    {
+     "label": "Minute",
+     "var": "SystemDateMinutes"
+    },
+    {
+     "label": "Timezone (info)",
+     "var": "SystemDateTimezone"
+    },
+    {
+     "label": "Daylight saving time (Info)",
+     "var": "SystemDateDSTIsActive"
+    }
+   ]
+  },
+  "425_Menu_System_DisplayButtons": {
+   "title": "BUTTONS + DISPLAY",
+   "rows": [
+    {
+     "label": "Display style",
+     "var": "GuiDesignIsNightStyle"
+    },
+    {
+     "label": "Button brightness",
+     "var": "ButtonBrightness"
+    }
+   ]
+  },
+  "420_Menu_System_Multicam": {
+   "title": "MULTICAM",
+   "rows": [
+    {
+     "label": "Multicam",
+     "var": "MulticamIsOn"
+    },
+    {
+     "label": "SSCP device IP",
+     "var": "MulticamCNA1IpA"
+    },
+    {
+     "label": "SSCP device port",
+     "var": "MulticamCNA1Port"
+    }
+   ]
+  },
+  "4100_Menu_System_CAP": {
+   "title": "CAMERA ACCESS PROTOCOL (CAP)",
+   "rows": [
+    {
+     "label": "CAP server enabled",
+     "var": "CAPServerIsOn"
+    },
+    {
+     "label": "CAP server password"
+    },
+    {
+     "label": "CAP client list"
+    }
+   ]
+  },
+  "401_Menu_System_WiFi": {
+   "title": "NETWORK / WIFI",
+   "rows": [
+    {
+     "label": "WiFi power",
+     "var": "WLanIsOn"
+    },
+    {
+     "label": "WiFi mode",
+     "var": "NetworkWLanModeIsClient"
+    },
+    {
+     "label": "WiFi host password"
+    },
+    {
+     "label": "WiFi network",
+     "var": "NetworkWLanClientSSID",
+     "target": "401_Menu_System_Wifi_Client_Network_List"
+    },
+    {
+     "label": "Wireless region setting",
+     "target": "4011_Menu_System_Wireless_Region"
+    },
+    {
+     "label": "LAN IP mode",
+     "var": "NetworkLanIpModeIsStatic"
+    },
+    {
+     "label": "LAN static IP",
+     "var": "NetworkLanIpA"
+    },
+    {
+     "label": "LAN static subnet",
+     "var": "NetworkLanSubnetA_Edit"
+    }
+   ]
+  },
+  "550_Menu_User_Setup_Installed": {
+   "title": "LOAD",
+   "rows": []
+  },
+  "511_Menu_User_Cam": {
+   "title": "CAMERA USER BUTTONS",
+   "rows": [
+    {
+     "label": "Button 1",
+     "var": "UserButton1"
+    },
+    {
+     "label": "Button 2",
+     "var": "UserButton2"
+    },
+    {
+     "label": "Button 3",
+     "var": "UserButton3"
+    },
+    {
+     "label": "Button 4",
+     "var": "UserButton4"
+    },
+    {
+     "label": "Button 5",
+     "var": "UserButtonShift1"
+    },
+    {
+     "label": "Button 6",
+     "var": "UserButtonShift2"
+    },
+    {
+     "label": "Button 7",
+     "var": "UserButtonShift3"
+    },
+    {
+     "label": "Button 8",
+     "var": "UserButtonShift4"
+    }
+   ]
+  },
+  "512_Menu_User_WCU": {
+   "title": "WCU USER BUTTONS",
+   "rows": [
+    {
+     "label": "Button 1",
+     "var": "UserButtonWcu1"
+    },
+    {
+     "label": "Button 2",
+     "var": "UserButtonWcu2"
+    },
+    {
+     "label": "Button 3",
+     "var": "UserButtonWcu3"
+    },
+    {
+     "label": "Button 4",
+     "var": "UserButtonWcu4"
+    },
+    {
+     "label": "Button 5",
+     "var": "UserButtonWcu5"
+    },
+    {
+     "label": "Button 6",
+     "var": "UserButtonWcu6"
+    }
+   ]
+  },
+  "5121_Menu_User_Master_Grips": {
+   "title": "LBUS DEVICE USER BUTTONS",
+   "rows": [
+    {
+     "label": "Button 1",
+     "var": "UserButtonMasterGrip1"
+    },
+    {
+     "label": "Button 2",
+     "var": "UserButtonMasterGrip2"
+    },
+    {
+     "label": "Button 3",
+     "var": "UserButtonMasterGrip3"
+    },
+    {
+     "label": "Button 4",
+     "var": "UserButtonMasterGrip4"
+    },
+    {
+     "label": "Button 5",
+     "var": "UserButtonMasterGrip5"
+    },
+    {
+     "label": "Button 6",
+     "var": "UserButtonMasterGrip6"
+    },
+    {
+     "label": "Button 7",
+     "var": "UserButtonMasterGrip7"
+    },
+    {
+     "label": "Button 8",
+     "var": "UserButtonMasterGrip8"
+    },
+    {
+     "label": "Button 9",
+     "var": "UserButtonMasterGrip9"
+    },
+    {
+     "label": "Button 10",
+     "var": "UserButtonMasterGrip10"
+    },
+    {
+     "label": "Button 11",
+     "var": "UserButtonMasterGrip11"
+    },
+    {
+     "label": "Button 12",
+     "var": "UserButtonMasterGrip12"
+    }
+   ]
+  },
+  "5130_Menu_User_GPIO_0": {
+   "title": "GPIO USER BUTTONS",
+   "rows": [
+    {
+     "label": "Button 1",
+     "var": "UserButtonsGPIO_0_1"
+    },
+    {
+     "label": "Button 2",
+     "var": "UserButtonsGPIO_0_2"
+    },
+    {
+     "label": "Button 3",
+     "var": "UserButtonsGPIO_0_3"
+    },
+    {
+     "label": "Button 4",
+     "var": "UserButtonsGPIO_0_4"
+    },
+    {
+     "label": "Button 5",
+     "var": "UserButtonsGPIO_0_5"
+    },
+    {
+     "label": "Button 6",
+     "var": "UserButtonsGPIO_0_6"
+    },
+    {
+     "label": "Button 7",
+     "var": "UserButtonsGPIO_0_7"
+    },
+    {
+     "label": "Button 8",
+     "var": "UserButtonsGPIO_0_8"
+    },
+    {
+     "label": "Button 9",
+     "var": "UserButtonsGPIO_0_9"
+    },
+    {
+     "label": "Button 10",
+     "var": "UserButtonsGPIO_0_10"
+    },
+    {
+     "label": "Button 11",
+     "var": "UserButtonsGPIO_0_11"
+    },
+    {
+     "label": "Button 12",
+     "var": "UserButtonsGPIO_0_12"
+    },
+    {
+     "label": "Button 13",
+     "var": "UserButtonsGPIO_0_13"
+    },
+    {
+     "label": "Button 14",
+     "var": "UserButtonsGPIO_0_14"
+    }
+   ]
+  },
+  "514_Menu_User_LENS": {
+   "title": "ENG LENS USER BUTTONS",
+   "rows": [
+    {
+     "label": "Lens RET",
+     "var": "UserButtonLensRet"
+    },
+    {
+     "label": "VTR",
+     "var": "UserButtonSDIIntercom"
+    }
+   ]
+  },
+  "610_Menu_WRS_Radio": {
+   "title": "RADIO",
+   "rows": [
+    {
+     "label": "Power",
+     "var": "WRSPowerIsOn"
+    },
+    {
+     "label": "Channel",
+     "var": "WRSChannel"
+    },
+    {
+     "label": "Status",
+     "var": "WRSStatus"
+    },
+    {
+     "label": "Connected devices",
+     "var": "WRSClientCount"
+    },
+    {
+     "label": "Wireless region setting",
+     "target": "4011_Menu_System_Wireless_Region"
+    }
+   ]
+  },
+  "620_Menu_WRS_Motors": {
+   "title": "LBUS LENS MOTOR CONFIGURATION",
+   "rows": [
+    {
+     "label": "Focus motor torque",
+     "var": "WRSFocusTorque"
+    },
+    {
+     "label": "Focus motor direction",
+     "var": "WRSFocusDirectionIsRight"
+    },
+    {
+     "label": "Focus motor teeth count",
+     "var": "LensMotorFocusTeethMode"
+    },
+    {
+     "label": "Iris motor torque",
+     "var": "WRSIrisTorque"
+    },
+    {
+     "label": "Iris motor direction",
+     "var": "WRSIrisDirectionIsRight"
+    },
+    {
+     "label": "Iris motor teeth count",
+     "var": "LensMotorIrisTeethMode"
+    },
+    {
+     "label": "Zoom motor torque",
+     "var": "WRSZoomTorque"
+    },
+    {
+     "label": "Zoom motor direction",
+     "var": "WRSZoomDirectionIsRight"
+    },
+    {
+     "label": "Zoom motor teeth count",
+     "var": "LensMotorZoomTeethMode"
+    }
+   ]
+  },
+  "313_Menu_Outputs_EVF_peaking": {
+   "title": "EVF/MON PEAKING",
+   "rows": [
+    {
+     "label": "Peaking mode",
+     "var": "EVFPeakingModeIsAperture"
+    },
+    {
+     "label": "Peaking level",
+     "var": "EVFPeakingStrength"
+    },
+    {
+     "label": "Peaking offset shift",
+     "var": "EVFPeakingOffsetShift"
+    },
+    {
+     "label": "Color",
+     "var": "EVFPeakingColor"
+    }
+   ]
+  },
+  "317_Menu_Outputs_EVF_settings": {
+   "title": "SETTINGS",
+   "rows": [
+    {
+     "label": "EVF brightness",
+     "var": "EVFBrightness"
+    },
+    {
+     "label": "EVF gamma",
+     "var": "EVFGamma"
+    },
+    {
+     "label": "EVF power",
+     "var": "EVFPower"
+    },
+    {
+     "label": "Monitor brightness",
+     "var": "MonitorBrightness"
+    },
+    {
+     "label": "Monitor flip mode",
+     "var": "MonitorFlipMode"
+    }
+   ]
+  },
+  "311_Menu_Outputs_EVF_overlays": {
+   "title": "EVF OVERLAYS",
+   "rows": [
+    {
+     "label": "Frame lines",
+     "var": "EVFFramelinesAreOn"
+    },
+    {
+     "label": "Frame line shading",
+     "var": "EVFFramelineShading"
+    },
+    {
+     "label": "Center mark",
+     "var": "EVFCenterMark"
+    },
+    {
+     "label": "Surround mask",
+     "var": "EVFSurroundMask"
+    },
+    {
+     "label": "Status info",
+     "var": "EVFStatusInfoMode"
+    },
+    {
+     "label": "Status components",
+     "target": "3111_Menu_Outputs_EVF_status"
+    }
+   ]
+  },
+  "314_Menu_Outputs_Mon_overlays": {
+   "title": "MONITOR OVERLAYS",
+   "rows": [
+    {
+     "label": "Frame lines",
+     "var": "MonitorFramelineIsOn"
+    },
+    {
+     "label": "Center mark",
+     "var": "MonitorCenterMark"
+    },
+    {
+     "label": "Surround mask",
+     "var": "MonitorSurroundMask"
+    },
+    {
+     "label": "Lens data",
+     "var": "MonitorStatusLensDataIsOn"
+    },
+    {
+     "label": "Electronic horizon",
+     "var": "MonitorStatusElectronicHorizonIsOn"
+    },
+    {
+     "label": "Show numeric values",
+     "var": "MonitorStatusElectronicHorizonIsNumeric"
+    }
+   ]
+  },
+  "321_Menu_Outputs_SDI_processing": {
+   "title": "SDI PROCESSING",
+   "rows": [
+    {
+     "label": "Surround view",
+     "var": "SDIPathSurroundIsOn"
+    },
+    {
+     "label": "Exposure tool",
+     "var": "SDIExposureToolIsOn"
+    },
+    {
+     "label": "Peaking",
+     "target": "3222_Menu_Outputs_SDI_peaking"
+    },
+    {
+     "label": "Overlays",
+     "target": "322_Menu_Outputs_SDI_overlays"
+    }
+   ]
+  },
+  "332_Menu_Outputs_Framelines_installed": {
+   "title": "ADD",
+   "rows": [
+    {
+     "label": "None"
+    },
+    {
+     "label": "ARRI 1.33"
+    },
+    {
+     "label": "ARRI 1.78 Ana. 1.3x"
+    },
+    {
+     "label": "ARRI 1.78"
+    },
+    {
+     "label": "ARRI 1.85 Ana. 1.3x"
+    },
+    {
+     "label": "ARRI 1.85"
+    },
+    {
+     "label": "ARRI 2.00"
+    },
+    {
+     "label": "ARRI 2.39 Ana. 1.3x"
+    },
+    {
+     "label": "ARRI 2.39"
+    }
+   ]
+  },
+  "331_Menu_Outputs_Framelines_User_Rect": {
+   "title": "USER RECTANGLE 1",
+   "rows": [
+    {
+     "label": "Width",
+     "var": "UserRect1Width"
+    },
+    {
+     "label": "Height",
+     "var": "UserRect1Height"
+    },
+    {
+     "label": "Offset left",
+     "var": "UserRect1Left"
+    },
+    {
+     "label": "Offset top",
+     "var": "UserRect1Top"
+    },
+    {
+     "label": "Reset all"
+    }
+   ]
+  },
+  "341_Menu_Outputs_ExposureTools_Zebra": {
+   "title": "ZEBRA SETUP",
+   "rows": [
+    {
+     "label": "Zebra mode",
+     "var": "EVFZebraMode"
+    },
+    {
+     "label": "High zebra level",
+     "var": "EVFZebraHighThreshold"
+    },
+    {
+     "label": "High zebra color",
+     "var": "EVFZebraHighColor"
+    },
+    {
+     "label": "Mid zebra level",
+     "var": "EVFZebraMidLevel"
+    },
+    {
+     "label": "Mid zebra range",
+     "var": "EVFZebraMidRange"
+    },
+    {
+     "label": "Mid zebra color",
+     "var": "EVFZebraMidColor"
+    }
+   ]
+  },
+  "4091_Menu_System_Sensor_UPM": {
+   "title": "USER PIXEL MASKING",
+   "rows": [
+    {
+     "label": "1"
+    },
+    {
+     "label": "Install user pixel mask"
+    },
+    {
+     "label": "Export user pixel mask"
+    },
+    {
+     "label": "Delete user pixel mask"
+    },
+    {
+     "label": "Grab raw image"
+    }
+   ]
+  },
+  "401_Menu_System_Wifi_Client_Network_List": {
+   "title": "WIFI NETWORKS AVAILABLE",
+   "rows": []
+  },
+  "4011_Menu_System_Wireless_Region": {
+   "title": "WIRELESS REGION SETTING",
+   "rows": [
+    {
+     "label": "Wireless region setting"
+    }
+   ]
+  },
+  "3111_Menu_Outputs_EVF_status": {
+   "title": "EVF STATUS COMPONENTS",
+   "rows": [
+    {
+     "label": "Info 1",
+     "var": "EVFStatusInfo1IsOn"
+    },
+    {
+     "label": "Info 2",
+     "var": "EVFStatusInfo2IsOn"
+    },
+    {
+     "label": "Timecode",
+     "var": "EVFStatusTimecodeIsOn"
+    },
+    {
+     "label": "Audio",
+     "var": "EVFStatusAudioIsOn"
+    },
+    {
+     "label": "Lens data",
+     "var": "EVFStatusLensDataIsOn"
+    },
+    {
+     "label": "Lens focus distance",
+     "var": "EVFStatusLensFocusIsOn"
+    },
+    {
+     "label": "UDM",
+     "var": "EVFStatusLensUDMIsOn"
+    },
+    {
+     "label": "Electronic horizon",
+     "var": "EVFStatusElectronicHorizonIsOn"
+    },
+    {
+     "label": "Show numeric values",
+     "var": "EVFStatusElectronicHorizonIsNumeric"
+    }
+   ]
+  },
+  "3222_Menu_Outputs_SDI_peaking": {
+   "title": "SDI PEAKING",
+   "rows": [
+    {
+     "label": "Peaking",
+     "var": "SDIPeakingIsOn"
+    },
+    {
+     "label": "Peaking mode",
+     "var": "SDIPeakingModeIsAperture"
+    },
+    {
+     "label": "Peaking level",
+     "var": "SDIPeakingStrength"
+    },
+    {
+     "label": "Peaking offset shift",
+     "var": "SDIPeakingOffsetShift"
+    },
+    {
+     "label": "Color",
+     "var": "SDIPeakingColor"
+    }
+   ]
+  },
+  "322_Menu_Outputs_SDI_overlays": {
+   "title": "SDI OVERLAYS",
+   "rows": [
+    {
+     "label": "Frame lines",
+     "var": "SDIFramelinesAreOn"
+    },
+    {
+     "label": "Frame line shading",
+     "var": "SDIFramelineShading"
+    },
+    {
+     "label": "Center mark",
+     "var": "SDICenterMark"
+    },
+    {
+     "label": "Surround mask",
+     "var": "SDISurroundMask"
+    },
+    {
+     "label": "Status info",
+     "var": "SDIStatusInfoMode"
+    },
+    {
+     "label": "Status components",
+     "target": "3231_Menu_Outputs_SDI_status"
+    }
+   ]
+  },
+  "3231_Menu_Outputs_SDI_status": {
+   "title": "SDI STATUS COMPONENTS",
+   "rows": [
+    {
+     "label": "Info 1",
+     "var": "SDIStatusInfo1IsOn"
+    },
+    {
+     "label": "Info 2",
+     "var": "SDIStatusInfo2IsOn"
+    },
+    {
+     "label": "Timecode",
+     "var": "SDIStatusTimecodeIsOn"
+    },
+    {
+     "label": "Audio",
+     "var": "SDIStatusAudioIsOn"
+    },
+    {
+     "label": "Lens data",
+     "var": "SDIStatusLensDataIsOn"
+    },
+    {
+     "label": "Lens focus distance",
+     "var": "SDIStatusLensFocusIsOn"
+    },
+    {
+     "label": "UDM",
+     "var": "SDIStatusLensUDMIsOn"
+    },
+    {
+     "label": "Camera index letter",
+     "var": "SDIStatusCamIndexIsOn"
+    },
+    {
+     "label": "Electronic horizon",
+     "var": "SDIStatusElectronicHorizonIsOn"
+    },
+    {
+     "label": "Show numeric values",
+     "var": "SDIStatusElectronicHorizonIsNumeric"
+    }
+   ]
+  }
+ }
+}

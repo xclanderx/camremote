@@ -1,0 +1,29 @@
+{
+  "_comment": "Sony Cinema Line por PTP-IP (puerto 15740, la misma vía que su app móvil). Secuencia y códigos según libgphoto2 (camlibs/ptp2). EI, ángulo, kelvin, imagen en directo y REC/STOP comprobados en una ILME-FX3A con firmware 2.02, igual que el tiempo de tarjeta (segundos) y, solo para leer, los 25 fps. Lo que no está (cambiar FPS, otras frecuencias, tinte, time code) no se ha verificado y no se envía.",
+  "port": 15740,
+  "guid": "43616d52656d6f74652d616e616c6973",
+  "device_name": "CamRemote",
+  "connect": { "op": 37377, "info_op": 37378, "info_params": [300, 1] },
+  "ops": { "read_all": 37385, "set_value": 37381, "button": 37383 },
+  "props": {
+    "recording": 53789,
+    "software": 53312,
+    "battery_percent": 53784,
+    "live_url": 53880,
+    "ei": 53282,
+    "iso": 53790,
+    "shutter_angle": 53262,
+    "shutter_speed": 53773,
+    "kelvin": 53775,
+    "wb_mode": 20485,
+    "frame_rate": 53894,
+    "frame_rate_copy": 53456,
+    "slot1_status": 53832,
+    "slot1_seconds": 53834,
+    "slot2_status": 53846,
+    "slot2_seconds": 53848
+  },
+  "values": { "wb_mode_kelvin": 32786, "iso_auto": 16777215, "angle_scale": 1000, "slot_ok": 1, "frame_rates": { "6": 25 } },
+  "record": { "button": 53960, "start": 2, "stop": 1, "recording": 1 },
+  "timing": { "confirm_seconds": 4.0 }
+}

@@ -1,0 +1,85 @@
+{
+  "_comment": "Catálogo de marcas y modelos. 'driver' indica el protocolo nativo. Los rangos son orientativos: verifícalos con el manual del firmware que uses.",
+  "brands": {
+    "arri": {"name": "ARRI", "accent": "#1E9BD7", "logo": "logos/arri"},
+    "sony": {"name": "Sony", "accent": "#E6E6E6", "logo": "logos/sony"},
+    "red": {"name": "RED", "accent": "#E4002B", "logo": "logos/red"},
+    "canon": {"name": "Canon", "accent": "#CC0000", "logo": "logos/canon"},
+    "pixboom": {"name": "Pixboom", "accent": "#00A3E0", "logo": "logos/pixboom"}
+  },
+  "models": {
+    "alexa35": {
+      "brand": "arri", "name": "ALEXA 35", "driver": "arri_web",
+      "fps": [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 100, 120],
+      "shutter": [11.25, 22.5, 45, 90, 144, 172.8, 180, 270, 358],
+      "ei": [160, 200, 250, 320, 400, 500, 640, 800, 1000, 1280, 1600, 2000, 2560, 3200, 4000, 5120, 6400],
+      "wb": [2000, 11000], "tint": [-16, 16],
+      "nd": ["Clear", "0.6", "1.2", "1.8"]
+    },
+    "alexa_mini_lf": {
+      "brand": "arri", "name": "ALEXA Mini LF", "driver": "arri_web",
+      "fps": [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 90],
+      "shutter": [11.25, 22.5, 45, 90, 144, 172.8, 180, 270, 358],
+      "ei": [160, 200, 250, 320, 400, 500, 640, 800, 1000, 1280, 1600, 2000, 2560, 3200],
+      "wb": [2000, 11000], "tint": [-16, 16],
+      "nd": ["Clear", "0.6", "1.2", "2.1"],
+      "no_actions": ["PreRecActivate", "PreRecCancel"]
+    },
+    "alexa_mini": {
+      "brand": "arri", "name": "ALEXA Mini", "driver": "arri_web",
+      "fps": [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 75, 90, 100, 120, 150, 200],
+      "shutter": [11.25, 22.5, 45, 90, 144, 172.8, 180, 270, 358],
+      "ei": [160, 200, 250, 320, 400, 500, 640, 800, 1000, 1280, 1600, 2000, 2560, 3200],
+      "wb": [2000, 11000], "tint": [-16, 16],
+      "nd": ["Clear", "0.6", "1.2", "2.1"]
+    },
+    "alexa_lf": {
+      "brand": "arri", "name": "ALEXA LF", "driver": "arri_web",
+      "fps": [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 90, 120],
+      "shutter": [11.25, 22.5, 45, 90, 144, 172.8, 180, 270, 358],
+      "ei": [160, 200, 250, 320, 400, 500, 640, 800, 1000, 1280, 1600, 2000, 2560, 3200],
+      "wb": [2000, 11000], "tint": [-16, 16],
+      "nd": ["Clear", "0.6", "1.2", "1.8", "2.1", "2.4"]
+    },
+    "venice2": {
+      "brand": "sony", "name": "VENICE 2", "driver": "sony_web",
+      "fps": [23.98, 24, 25, 29.97, 48, 50, 59.94, 60],
+      "shutter": [11.25, 22.5, 45, 90, 144, 172.8, 180, 270, 360],
+      "ei": [200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800],
+      "wb": [2000, 15000], "tint": [-99, 99],
+      "nd": ["Clear", "0.3", "0.6", "0.9", "1.2", "1.5", "1.8", "2.1", "2.4"]
+    },
+    "burano": {
+      "brand": "sony", "name": "BURANO", "driver": "sony_http",
+      "fps": [23.98, 24, 25, 29.97, 50, 59.94, 100, 119.88],
+      "shutter": [11.25, 22.5, 45, 90, 144, 172.8, 180, 270, 360],
+      "ei": [200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800],
+      "wb": [2000, 15000], "tint": [-99, 99],
+      "nd": ["Clear", "0.6", "0.9", "1.2", "1.5", "1.8", "2.1"]
+    },
+    "fx6": {
+      "brand": "sony", "name": "FX6", "driver": "sony_http",
+      "fps": [23.98, 24, 25, 29.97, 50, 59.94, 100, 119.88],
+      "shutter": [11.25, 22.5, 45, 90, 144, 172.8, 180, 270, 360],
+      "ei": [320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10000, 12800],
+      "wb": [2000, 15000], "tint": [-99, 99],
+      "nd": ["Clear", "0.6", "0.9", "1.2", "1.5", "1.8", "2.1"]
+    },
+    "fx3": {"brand": "sony", "name": "FX3 / FX3A", "driver": "sony_ptp", "probe_ports": [15740, 22, 80]},
+    "red_komodo": {"brand": "red", "name": "KOMODO", "driver": "unverified", "probe_ports": [80, 443]},
+    "red_komodo_x": {"brand": "red", "name": "KOMODO-X", "driver": "unverified", "probe_ports": [80, 443]},
+    "red_vraptor": {"brand": "red", "name": "V-RAPTOR", "driver": "unverified", "probe_ports": [80, 443]},
+    "red_vraptor_xl": {"brand": "red", "name": "V-RAPTOR XL", "driver": "unverified", "probe_ports": [80, 443]},
+    "canon_c300_3": {"brand": "canon", "name": "EOS C300 Mark III", "driver": "unverified", "probe_ports": [80, 443]},
+    "canon_c500_2": {"brand": "canon", "name": "EOS C500 Mark II", "driver": "unverified", "probe_ports": [80, 443]},
+    "canon_c70": {"brand": "canon", "name": "EOS C70", "driver": "unverified", "probe_ports": [80, 443]},
+    "canon_xf605": {"brand": "canon", "name": "XF605", "driver": "unverified", "probe_ports": [80, 443]},
+    "pixboom_spark": {
+      "brand": "pixboom", "name": "Spark", "driver": "pixboom_web",
+      "fps": [24, 25, 30, 50, 60, 120, 240, 480, 500, 670],
+      "shutter": [30, 45, 90, 180, 270, 360],
+      "ei": [400, 640, 800, 1250, 1600],
+      "wb": [2500, 8000]
+    }
+  }
+}

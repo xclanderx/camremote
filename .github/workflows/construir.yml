@@ -1,0 +1,32 @@
+# Instaladores de Android, macOS y Linux. En GitHub: pestaña Actions > Construir > Run workflow.
+name: Construir
+on:
+  workflow_dispatch:
+
+jobs:
+  construir:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {destino: apk, sistema: ubuntu-latest}
+          - {destino: macos, sistema: macos-latest}
+          - {destino: linux, sistema: ubuntu-latest}
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Paquetes de Linux
+        if: matrix.destino == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - run: pip install flet==1.1.4 flet-cli==1.1.4
+      - run: python -m unittest discover -s tests -t .
+      - run: flet build ${{ matrix.destino }} --yes --log-format github
+        env:
+          PYTHONUTF8: "1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CamRemote-${{ matrix.destino }}
+          path: build/${{ matrix.destino }}

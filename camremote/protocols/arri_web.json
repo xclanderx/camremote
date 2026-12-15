@@ -1,0 +1,76 @@
+{
+  "_comment": "Protocolo HTTP/JSON del control web de las cámaras ARRI. Obtenido de los scripts que sirve la propia cámara (ALEXA 35, capturados el 2026-12-03). Los valores enumerados y las órdenes de grabación se leen de la cámara en cada conexión, no se escriben aquí.",
+  "verified": "scripts de una ALEXA 35; lectura, parámetros, REC/STOP y ajustes confirmados en una ALEXA 35 real el 04/12/2026",
+  "port": 80,
+  "paths": {
+    "license": "/license.cgi",
+    "all": "/all.cgi",
+    "update": "/update.cgi",
+    "set": "/set.cgi",
+    "call": "/call.cgi",
+    "wait": "/wait.cgi",
+    "types_script": "/js/all-dg.min.js",
+    "rec_script": "/js/controllers/Behavior_Remote-dg.min.js"
+  },
+  "actions": {
+    "AutoWB": {"label": "Balance de blancos automático", "script": "Behavior_Remote"},
+    "PreRecActivate": {"label": "Activar pre-grabación", "script": "Behavior_UserButtons"},
+    "PreRecCancel": {"label": "Desactivar pre-grabación", "script": "Behavior_UserButtons", "last": true},
+    "FocusMarkersClear": {"label": "Borrar marcas de foco", "script": "Behavior_UserButtons"},
+    "PlayBackExit": {"label": "Salir de reproducción", "script": "Behavior_UserButtons"}
+  },
+  "playback": {
+    "script": "Behavior_Playback",
+    "actions": {
+      "PlayOpen": "Abrir reproducción", "PlayGo": "Reproducir", "PlayStop": "Parar reproducción",
+      "PlayPrev": "Clip anterior", "PlayNext": "Clip siguiente", "PlayEnd": "Terminar reproducción"
+    },
+    "commands": {"PlayOpen": "Prepare", "PlayGo": "Go", "PlayStop": "Stop", "PlayPrev": "Prev", "PlayNext": "Next",
+                 "PlayEnd": "End"},
+    "gui_var": "GuiMode", "gui_normal": 0,
+    "medium_var": "PlaybackMediumSelected_Local",
+    "medium_table": ["NONE", "CARD_A", "CARD_B"],
+    "card_b_selected": "CardBIsSelected",
+    "version_var": "ClipTableCard{X}Version",
+    "_comment": "Secuencia y variables leídas del script Behavior_Playback de una ALEXA 35; Prepare, Go, Stop, saltar de clip y End confirmados en la cámara real el 09/12/2026."
+  },
+  "sensitive": "Network|WLan|Wlan|CAP|License|Ethernet|SystemDate|SystemTime|Language",
+  "hidden": "(GainWrite|Prepare)$|^(TRACE_|MessageEvent|IsMenuRootActive|LastMenuSelection|GuiMiniMenu|GuiUpdateInfo|SystemMaintenance|ReactiveSoftButtons)|(Message)?(Is)?Visible$",
+  "types": {
+    "ExposureIndex": ["EI_800"],
+    "NDFilter": ["CLEAR", "ZERO_POINT_SIX"],
+    "NDFilterExt": ["CLEAR", "ZERO_THREE"],
+    "MajorState": ["STBY", "REC"]
+  },
+  "timecode_set": {
+    "_nota": "Orden TCSet de la web: ALEXA 35 y LF la envían desde Homescreen; ALEXA Mini, desde Timecode_Edit.",
+    "scripts": ["Homescreen", "Timecode_Edit"],
+    "vars": ["TimecodeHours_Edit", "TimecodeMinutes_Edit", "TimecodeSeconds_Edit", "TimecodeFrames_Edit"],
+    "mode_var": "TCMode",
+    "mode_label": "Preset",
+    "free_run_var": "TCIsFreeRun"
+  },
+  "settings": {
+    "ei": {"var": "ExposureIndex", "type": "ExposureIndex"},
+    "nd": {"var": "NDFilterPosition", "type": "NDFilter", "alt_var": "NDFilterPositionExt", "alt_type": "NDFilterExt"},
+    "fps": {"var": "FPSNominal", "min_var": "FPSMin", "max_var": "FPSMax"},
+    "shutter": {"var": "ShutterNominal", "min_var": "ShutterNominalMin", "max_var": "ShutterNominalMax"},
+    "wb": {"var": "WBCurrentKelvin"},
+    "tint": {"var": "WBCurrentColorComp"}
+  },
+  "nd_labels": {
+    "CLEAR": "Clear", "ZERO_THREE": "0.3", "ZERO_SIX": "0.6", "ZERO_POINT_SIX": "0.6", "ZERO_NINE": "0.9",
+    "ONE_TWO": "1.2", "ONE_POINT_TWO": "1.2", "ONE_FIVE": "1.5", "ONE_EIGHT": "1.8", "ONE_POINT_EIGHT": "1.8",
+    "TWO_ONE": "2.1", "TWO_POINT_ONE": "2.1", "TWO_FOUR": "2.4", "TWO_SEVEN": "2.7"
+  },
+  "status": {
+    "state": {"var": "MajorState", "type": "MajorState", "recording": ["REC", "RECSTART", "RECSTOP"]},
+    "timecode": ["TimecodeHours", "TimecodeMinutes", "TimecodeSeconds", "TimecodeFrames"],
+    "card_selected": "CardBIsSelected",
+    "clip": {"a": ["ReelCountCardA", "ClipNextCardA"], "b": ["ReelCountCardB", "ClipNextCardB"]},
+    "clip_table": {"a": ["ClipTableCardA", "ClipLastRecIndexCardA"], "b": ["ClipTableCardB", "ClipLastRecIndexCardB"], "name_field": 16},
+    "temperature": "SensorTemperatureCelsius",
+    "media_seconds": {"a": "CardACapacityRemain_Raw", "b": "CardBCapacityRemain_Raw", "max": 8639999},
+    "battery": ["Bat1LevelVolt", "Bat2LevelVolt"]
+  }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "camremote"
+version = "0.2.0"
+description = "Control nativo de cámaras de cine ARRI y Sony"
+requires-python = ">=3.10"
+dependencies = ["flet==1.1.4"]
+
+[tool.flet]
+org = "com.camremote"
+product = "CamRemote"
+company = "CamRemote"
+copyright = ""
+
+[tool.flet.app]
+path = "."
+exclude = ["build", "dist", "tests", "tools", ".claude", ".github"]

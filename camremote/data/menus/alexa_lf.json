@@ -1,0 +1,2014 @@
+{
+ "_source": "Simulador oficial ARRI (tools.arri.com), ALEXA LF, 2026-12-10",
+ "style": "classic",
+ "root": "root",
+ "pages": {
+  "root": {
+   "title": "MENU",
+   "rows": [
+    {
+     "label": "Recording",
+     "target": "p1"
+    },
+    {
+     "label": "Monitoring",
+     "target": "p3"
+    },
+    {
+     "label": "Project",
+     "target": "p21"
+    },
+    {
+     "label": "System",
+     "target": "p23"
+    },
+    {
+     "label": "Frame grabs",
+     "target": "p35"
+    },
+    {
+     "label": "User Setups",
+     "target": "p37"
+    },
+    {
+     "label": "Audio Out",
+     "target": "p39"
+    },
+    {
+     "label": "Audio In",
+     "target": "p41"
+    },
+    {
+     "label": "Play Options",
+     "target": "p43"
+    },
+    {
+     "label": "Color",
+     "screen": "color"
+    },
+    {
+     "label": "Timecode Options",
+     "target": "p44"
+    },
+    {
+     "label": "WRS",
+     "target": "p45"
+    },
+    {
+     "label": "LDA OPTIONS",
+     "target": "p46"
+    },
+    {
+     "label": "LDS OPTIONS",
+     "target": "p47"
+    },
+    {
+     "label": "SDI FPS",
+     "target": "p48"
+    }
+   ]
+  },
+  "p1": {
+   "title": "RECORDING",
+   "rows": [
+    {
+     "label": "Format",
+     "value": "ARRIRAW",
+     "options": [
+      "ProRes",
+      "ARRIRAW"
+     ]
+    },
+    {
+     "label": "Resolution",
+     "value": "4K UHD",
+     "options": [
+      "4K UHD"
+     ]
+    },
+    {
+     "label": "PRERECORD",
+     "target": "p2"
+    },
+    {
+     "label": "Quick format Capture Drive",
+     "screen": "format"
+    },
+    {
+     "label": "Erase Capture Drive",
+     "screen": "format"
+    }
+   ]
+  },
+  "p2": {
+   "title": "PRERECORD",
+   "rows": [
+    {
+     "label": "Prerecord",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Buffer size",
+     "value": "220 MB",
+     "options": [
+      "220 MB",
+      "660 MB",
+      "1100 MB"
+     ]
+    },
+    {
+     "label": "Calculated duration",
+     "value": "4 sec"
+    }
+   ]
+  },
+  "p3": {
+   "title": "MONITORING",
+   "rows": [
+    {
+     "label": "Electronic viewfinder",
+     "target": "p4"
+    },
+    {
+     "label": "MON OUT 1",
+     "target": "p7"
+    },
+    {
+     "label": "MON OUT 2",
+     "target": "p10"
+    },
+    {
+     "label": "MON OUT 3 / Wireless video",
+     "target": "p13"
+    },
+    {
+     "label": "Master Magnification",
+     "value": "100%"
+    },
+    {
+     "label": "False color mode",
+     "value": "Mon.-based",
+     "options": [
+      "Mon.-based",
+      "Log C-based"
+     ]
+    },
+    {
+     "label": "Frame lines",
+     "target": "p16"
+    },
+    {
+     "label": "Electronic horizon sensitivity",
+     "value": "1x",
+     "options": [
+      "1x",
+      "2x",
+      "4x",
+      "8x",
+      "16x"
+     ]
+    },
+    {
+     "label": "RET IN",
+     "target": "p20"
+    },
+    {
+     "label": "False color index",
+     "screen": "falsecolor"
+    }
+   ]
+  },
+  "p4": {
+   "title": "EVF",
+   "rows": [
+    {
+     "label": "Brightness",
+     "value": "200",
+     "options": [
+      "120",
+      "200",
+      "300"
+     ]
+    },
+    {
+     "label": "Gamma",
+     "value": "Gamma 2",
+     "options": [
+      "Gamma 2",
+      "EVF-1"
+     ]
+    },
+    {
+     "label": "Power",
+     "value": "Auto",
+     "options": [
+      "Auto",
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Rotate image",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Smooth mode",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Surround view",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Frame lines + status info",
+     "target": "p5"
+    },
+    {
+     "label": "Peaking",
+     "value": "Off>"
+    },
+    {
+     "label": "PEAKING",
+     "target": "p6"
+    },
+    {
+     "label": "Zoom position",
+     "value": "Center",
+     "options": [
+      "Center",
+      "Top Left",
+      "Top Center",
+      "Top Right",
+      "Btm. Right",
+      "Btm. Left"
+     ]
+    },
+    {
+     "label": "Magnification",
+     "value": "100%"
+    },
+    {
+     "label": "Anamorphic desqueeze",
+     "value": "Off",
+     "options": [
+      "Off",
+      "1.3x",
+      "2.0x",
+      "2.0xmag"
+     ]
+    }
+   ]
+  },
+  "p5": {
+   "title": "FRAME LINES + STATUS INFO",
+   "rows": [
+    {
+     "label": "Frame lines",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Surround mask",
+     "value": "Color line",
+     "options": [
+      "Black line",
+      "Color line",
+      "Mask 25%",
+      "Mask 50%",
+      "Mask 75%"
+     ]
+    },
+    {
+     "label": "Center mark",
+     "value": "Cross",
+     "options": [
+      "Off",
+      "Medium dot",
+      "Small dot",
+      "Cross"
+     ]
+    },
+    {
+     "label": "Status info brightness",
+     "value": "2",
+     "options": [
+      "0",
+      "1",
+      "2"
+     ]
+    },
+    {
+     "label": "Status info",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Electronic horizon",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "LDS info",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p6": {
+   "title": "PEAKING",
+   "rows": [
+    {
+     "label": "Peaking",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Peaking level",
+     "value": "Low",
+     "options": [
+      "Low",
+      "Medium",
+      "High"
+     ]
+    }
+   ]
+  },
+  "p7": {
+   "title": "MON OUT 1",
+   "rows": [
+    {
+     "label": "Frame rate",
+     "value": "23.976 fps",
+     "options": [
+      "23.976 fps",
+      "24 fps",
+      "25 fps",
+      "29.97 fps",
+      "30 fps"
+     ]
+    },
+    {
+     "label": "Format",
+     "value": "422 1.5G SL",
+     "options": [
+      "422 1.5G SL",
+      "422 6G SL"
+     ]
+    },
+    {
+     "label": "Scan format",
+     "value": "p",
+     "options": [
+      "p",
+      "psf"
+     ]
+    },
+    {
+     "label": "Surround view",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Frame lines + status info",
+     "target": "p8"
+    },
+    {
+     "label": "Peaking",
+     "value": "Off>"
+    },
+    {
+     "label": "PEAKING",
+     "target": "p9"
+    },
+    {
+     "label": "False Color",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Zoom position",
+     "value": "Center",
+     "options": [
+      "Center",
+      "Top Left",
+      "Top Center",
+      "Top Right",
+      "Btm. Right",
+      "Btm. Left"
+     ]
+    },
+    {
+     "label": "Magnification",
+     "value": "100%"
+    },
+    {
+     "label": "Anamorphic desqueeze",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p8": {
+   "title": "FRAME LINES + STATUS INFO",
+   "rows": [
+    {
+     "label": "Frame lines",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Surround mask",
+     "value": "Color line",
+     "options": [
+      "Black line",
+      "Color line",
+      "Mask 25%",
+      "Mask 50%",
+      "Mask 75%"
+     ]
+    },
+    {
+     "label": "Center mark",
+     "value": "Cross",
+     "options": [
+      "Off",
+      "Medium dot",
+      "Small dot",
+      "Cross"
+     ]
+    },
+    {
+     "label": "Status info brightness",
+     "value": "2",
+     "options": [
+      "0",
+      "1",
+      "2"
+     ]
+    },
+    {
+     "label": "Status info",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Electronic horizon",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "LDS info",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Camera index letter",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p9": {
+   "title": "PEAKING",
+   "rows": [
+    {
+     "label": "Peaking",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Peaking level",
+     "value": "Low",
+     "options": [
+      "Low",
+      "Medium",
+      "High"
+     ]
+    }
+   ]
+  },
+  "p10": {
+   "title": "MON OUT 2",
+   "rows": [
+    {
+     "label": "Frame rate",
+     "value": "23.976 fps",
+     "options": [
+      "23.976 fps",
+      "24 fps",
+      "25 fps",
+      "29.97 fps",
+      "30 fps"
+     ]
+    },
+    {
+     "label": "Format",
+     "value": "422 1.5G SL",
+     "options": [
+      "422 1.5G SL",
+      "422 6G SL"
+     ]
+    },
+    {
+     "label": "Scan format",
+     "value": "p",
+     "options": [
+      "p",
+      "psf"
+     ]
+    },
+    {
+     "label": "Surround view",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Frame lines + status info",
+     "target": "p11"
+    },
+    {
+     "label": "Peaking",
+     "value": "Off>"
+    },
+    {
+     "label": "PEAKING",
+     "target": "p12"
+    },
+    {
+     "label": "False Color",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Zoom position",
+     "value": "Center",
+     "options": [
+      "Center",
+      "Top Left",
+      "Top Center",
+      "Top Right",
+      "Btm. Right",
+      "Btm. Left"
+     ]
+    },
+    {
+     "label": "Magnification",
+     "value": "100%"
+    },
+    {
+     "label": "Anamorphic desqueeze",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p11": {
+   "title": "FRAME LINES + STATUS INFO",
+   "rows": [
+    {
+     "label": "Frame lines",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Surround mask",
+     "value": "Color line",
+     "options": [
+      "Black line",
+      "Color line",
+      "Mask 25%",
+      "Mask 50%",
+      "Mask 75%"
+     ]
+    },
+    {
+     "label": "Center mark",
+     "value": "Cross",
+     "options": [
+      "Off",
+      "Medium dot",
+      "Small dot",
+      "Cross"
+     ]
+    },
+    {
+     "label": "Status info brightness",
+     "value": "2",
+     "options": [
+      "0",
+      "1",
+      "2"
+     ]
+    },
+    {
+     "label": "Status info",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Electronic horizon",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "LDS info",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Camera index letter",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p12": {
+   "title": "PEAKING",
+   "rows": [
+    {
+     "label": "Peaking",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Peaking level",
+     "value": "Low",
+     "options": [
+      "Low",
+      "Medium",
+      "High"
+     ]
+    }
+   ]
+  },
+  "p13": {
+   "title": "MON OUT 3 / WIRELESS VIDEO",
+   "rows": [
+    {
+     "label": "Wireless video power",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Frame rate",
+     "value": "23.976 fps",
+     "options": [
+      "23.976 fps",
+      "24 fps",
+      "25 fps",
+      "29.97 fps",
+      "30 fps"
+     ]
+    },
+    {
+     "label": "Format",
+     "value": "422 1.5G SL",
+     "options": [
+      "422 1.5G SL"
+     ]
+    },
+    {
+     "label": "Scan format",
+     "value": "p",
+     "options": [
+      "p",
+      "psf"
+     ]
+    },
+    {
+     "label": "Surround view",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Frame lines + status info",
+     "target": "p14"
+    },
+    {
+     "label": "Peaking",
+     "value": "Off>"
+    },
+    {
+     "label": "PEAKING",
+     "target": "p15"
+    },
+    {
+     "label": "False Color",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Zoom position",
+     "value": "Center",
+     "options": [
+      "Center",
+      "Top Left",
+      "Top Center",
+      "Top Right",
+      "Btm. Right",
+      "Btm. Left"
+     ]
+    },
+    {
+     "label": "Magnification",
+     "value": "100%"
+    },
+    {
+     "label": "Anamorphic desqueeze",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p14": {
+   "title": "FRAME LINES + STATUS INFO",
+   "rows": [
+    {
+     "label": "Frame lines",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Surround mask",
+     "value": "Color line",
+     "options": [
+      "Black line",
+      "Color line",
+      "Mask 25%",
+      "Mask 50%",
+      "Mask 75%"
+     ]
+    },
+    {
+     "label": "Center mark",
+     "value": "Cross",
+     "options": [
+      "Off",
+      "Medium dot",
+      "Small dot",
+      "Cross"
+     ]
+    },
+    {
+     "label": "Status info brightness",
+     "value": "2",
+     "options": [
+      "0",
+      "1",
+      "2"
+     ]
+    },
+    {
+     "label": "Status info",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Electronic horizon",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "LDS info",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Camera index letter",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p15": {
+   "title": "PEAKING",
+   "rows": [
+    {
+     "label": "Peaking",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Peaking level",
+     "value": "Low",
+     "options": [
+      "Low",
+      "Medium",
+      "High"
+     ]
+    }
+   ]
+  },
+  "p16": {
+   "title": "FRAME LINES",
+   "rows": [
+    {
+     "label": "Frame line 1",
+     "value": "Off>"
+    },
+    {
+     "label": "Frame line 2",
+     "value": "Off>"
+    },
+    {
+     "label": "User rectangles",
+     "value": "Off>"
+    },
+    {
+     "label": "Color",
+     "value": "White",
+     "options": [
+      "Red",
+      "Green",
+      "Blue",
+      "Yellow",
+      "Black",
+      "White"
+     ]
+    },
+    {
+     "label": "Intensity",
+     "value": "4",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    },
+    {
+     "label": "Rects",
+     "target": "p17"
+    }
+   ]
+  },
+  "p17": {
+   "title": "RECTS",
+   "rows": [
+    {
+     "label": "User rectangles",
+     "value": "Off",
+     "options": [
+      "Off",
+      "Rect 1",
+      "Rect 2",
+      "Rect 1+2"
+     ]
+    },
+    {
+     "label": "Set Rect 1",
+     "target": "p18"
+    },
+    {
+     "label": "Set Rect 2",
+     "target": "p19"
+    }
+   ]
+  },
+  "p18": {
+   "title": "SET RECT 1",
+   "rows": [
+    {
+     "label": "Top",
+     "value": "0000"
+    },
+    {
+     "label": "Bottom",
+     "value": "0000"
+    },
+    {
+     "label": "Left",
+     "value": "0000"
+    },
+    {
+     "label": "Right",
+     "value": "0000"
+    }
+   ]
+  },
+  "p19": {
+   "title": "SET RECT 2",
+   "rows": [
+    {
+     "label": "Top",
+     "value": "0000"
+    },
+    {
+     "label": "Bottom",
+     "value": "0000"
+    },
+    {
+     "label": "Left",
+     "value": "0000"
+    },
+    {
+     "label": "Right",
+     "value": "0000"
+    }
+   ]
+  },
+  "p20": {
+   "title": "RET IN",
+   "rows": [
+    {
+     "label": "RET IN on EVF",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "RET IN on MON OUT 1",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "RET IN on MON OUT 2",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "RET IN on MON OUT 3",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    }
+   ]
+  },
+  "p21": {
+   "title": "PROJECT",
+   "rows": [
+    {
+     "label": "Sensor mode",
+     "value": "LF 16:9",
+     "options": [
+      "LF 16:9",
+      "LF 2.39:1",
+      "LF Open Gate"
+     ]
+    },
+    {
+     "label": "Setting",
+     "value": "ARRIRAW>"
+    },
+    {
+     "label": "Project frame rate",
+     "value": "23.976 fps",
+     "options": [
+      "23.976 fps",
+      "24 fps",
+      "25 fps",
+      "29.97 fps",
+      "30 fps"
+     ]
+    },
+    {
+     "label": "Camera index",
+     "value": "A",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+     ]
+    },
+    {
+     "label": "Camera index color",
+     "value": "White",
+     "options": [
+      "Red",
+      "Green",
+      "Blue",
+      "Yellow",
+      "Black",
+      "White"
+     ]
+    },
+    {
+     "label": "Next reel count",
+     "value": "001"
+    },
+    {
+     "label": "Lens squeeze factor",
+     "value": "1.00",
+     "options": [
+      "1.00",
+      "1.25",
+      "1.30",
+      "1.50",
+      "1.65",
+      "1.80",
+      "2.00"
+     ]
+    },
+    {
+     "label": "Production info",
+     "target": "p22"
+    }
+   ]
+  },
+  "p22": {
+   "title": "PRODUCTION INFO",
+   "rows": [
+    {
+     "label": "Production",
+     "value": ">"
+    },
+    {
+     "label": "Prod. Company",
+     "value": ">"
+    },
+    {
+     "label": "Director",
+     "value": ">"
+    },
+    {
+     "label": "Cinematographer",
+     "value": ">"
+    },
+    {
+     "label": "Camera Operator",
+     "value": ">"
+    },
+    {
+     "label": "Location",
+     "value": ">"
+    },
+    {
+     "label": "Scene",
+     "value": ">"
+    },
+    {
+     "label": "Take",
+     "value": ">"
+    },
+    {
+     "label": "User Info 1",
+     "value": ">"
+    },
+    {
+     "label": "User Info 2",
+     "value": ">"
+    }
+   ]
+  },
+  "p23": {
+   "title": "SYSTEM",
+   "rows": [
+    {
+     "label": "Imaging",
+     "target": "p24"
+    },
+    {
+     "label": "Power",
+     "target": "p27"
+    },
+    {
+     "label": "External sync",
+     "target": "p28"
+    },
+    {
+     "label": "Test signal",
+     "target": "p29"
+    },
+    {
+     "label": "Display + beeper",
+     "target": "p30"
+    },
+    {
+     "label": "System time + date",
+     "target": "p31"
+    },
+    {
+     "label": "Fan mode",
+     "value": "Regular",
+     "options": [
+      "Regular",
+      "Rec low"
+     ]
+    },
+    {
+     "label": "Network / WiFi",
+     "target": "p32"
+    },
+    {
+     "label": "SD card",
+     "target": "p33"
+    },
+    {
+     "label": "Firmware",
+     "target": "p34"
+    }
+   ]
+  },
+  "p24": {
+   "title": "IMAGING",
+   "rows": [
+    {
+     "label": "Sensor mode",
+     "value": "LF 16:9",
+     "options": [
+      "LF 16:9",
+      "LF 2.39:1",
+      "LF Open Gate"
+     ]
+    },
+    {
+     "label": "Noise reduction",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Image transform",
+     "value": "None",
+     "options": [
+      "None",
+      "Mirror horiz.",
+      "Rotate 180°"
+     ]
+    },
+    {
+     "label": "User Pixel Masking",
+     "target": "p25"
+    }
+   ]
+  },
+  "p25": {
+   "title": "UPM",
+   "rows": [
+    {
+     "label": "User Pixel Mask active",
+     "value": "Off",
+     "options": [
+      "Off"
+     ]
+    },
+    {
+     "label": "User Pixel Mask installed",
+     "value": "Off",
+     "options": [
+      "Off"
+     ]
+    },
+    {
+     "label": "----------------------------------"
+    },
+    {
+     "label": "Install User Pixel Mask",
+     "value": ">"
+    },
+    {
+     "label": "Backup User Pixel Mask"
+    },
+    {
+     "label": "Uninstall User Pixel Mask",
+     "target": "p26"
+    }
+   ]
+  },
+  "p26": {
+   "title": "~UNINSTALL USER PIXEL MASK",
+   "rows": []
+  },
+  "p27": {
+   "title": "POWER",
+   "rows": [
+    {
+     "label": "BAT1 (Plug) warning",
+     "value": "22V"
+    },
+    {
+     "label": "BAT2 (Onboard) warning",
+     "value": "24V"
+    },
+    {
+     "label": "BAT2 warning percent",
+     "value": "20%"
+    }
+   ]
+  },
+  "p28": {
+   "title": "EXT SYNC",
+   "rows": [
+    {
+     "label": "Eye index",
+     "value": "R",
+     "options": [
+      "L",
+      "R"
+     ]
+    },
+    {
+     "label": "Sensor sync",
+     "value": "Off",
+     "options": [
+      "Off",
+      "EXT master",
+      "EXT slave"
+     ]
+    },
+    {
+     "label": "HD out phase",
+     "value": "0 clocks"
+    },
+    {
+     "label": "Send HD sync trigger",
+     "screen": "sendinghdsync"
+    },
+    {
+     "label": "Settings sync",
+     "value": "Off",
+     "options": [
+      "Off",
+      "ETH master",
+      "ETH slave"
+     ]
+    }
+   ]
+  },
+  "p29": {
+   "title": "TEST SIGNAL",
+   "rows": [
+    {
+     "label": "Color bars",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Test tone",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Test tone level",
+     "value": "-18 dBFS",
+     "options": [
+      "0 dBFS",
+      "-9 dBFS",
+      "-18 dBFS"
+     ]
+    }
+   ]
+  },
+  "p30": {
+   "title": "DISPLAY+BEEPER",
+   "rows": [
+    {
+     "label": "Display brightness",
+     "value": "8",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ]
+    },
+    {
+     "label": "Button brightness",
+     "value": "High",
+     "options": [
+      "Off",
+      "Low",
+      "Medium",
+      "High"
+     ]
+    },
+    {
+     "label": "Run beeper mode",
+     "value": "Off",
+     "options": [
+      "Off",
+      "Start",
+      "Stop",
+      "Start+Stop"
+     ]
+    }
+   ]
+  },
+  "p31": {
+   "title": "TIME + DATE",
+   "rows": [
+    {
+     "label": "Time",
+     "value": "<span class=\"currenttime\"></span>"
+    },
+    {
+     "label": "Date",
+     "value": "<span class=\"currentdate\"></span>"
+    },
+    {
+     "label": "<hr />",
+     "value": ""
+    },
+    {
+     "label": "Set time/date",
+     "screen": "setclock"
+    },
+    {
+     "label": "Time zone",
+     "value": "UTC",
+     "options": [
+      "UTC -12:00",
+      "UTC -11:00",
+      "UTC -10:00",
+      "UTC -09:30",
+      "UTC -09:00",
+      "UTC -08:00",
+      "UTC -07:00",
+      "UTC -06:00",
+      "UTC -05:00",
+      "UTC -04:30",
+      "UTC -04:00",
+      "UTC -03:30",
+      "UTC -03:00",
+      "UTC -02:00",
+      "UTC -01:00",
+      "UTC",
+      "UTC +01:00",
+      "UTC +02:00",
+      "UTC +03:00",
+      "UTC +03:30",
+      "UTC +04:00",
+      "UTC +04:30",
+      "UTC +05:00",
+      "UTC +05:30",
+      "UTC +05:45",
+      "UTC +06:00",
+      "UTC +06:30",
+      "UTC +07:00",
+      "UTC +08:00",
+      "UTC +09:00",
+      "UTC +09:30",
+      "UTC +10:00",
+      "UTC +10:30",
+      "UTC +11:00",
+      "UTC +11:30",
+      "UTC +12:00",
+      "UTC +12:45",
+      "UTC +13:00",
+      "UTC +14:00"
+     ]
+    },
+    {
+     "label": "DST",
+     "value": "Standard time",
+     "options": [
+      "Standard time",
+      "Daylight saving time"
+     ]
+    }
+   ]
+  },
+  "p32": {
+   "title": "NETWORK / WIFI",
+   "rows": [
+    {
+     "label": "Web remote read-only",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Camera Access Protocol",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "CAP client",
+     "value": "None",
+     "options": [
+      "None"
+     ]
+    },
+    {
+     "label": "CAP password",
+     "value": ">"
+    },
+    {
+     "label": "WiFi power",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "WiFi host password",
+     "value": ">"
+    }
+   ]
+  },
+  "p33": {
+   "title": "SD CARD",
+   "rows": [
+    {
+     "label": "Format + prepare SD card",
+     "screen": "formatsd"
+    },
+    {
+     "label": "Prepare SD card",
+     "screen": "preparingsd"
+    }
+   ]
+  },
+  "p34": {
+   "title": "FIRMWARE",
+   "rows": [
+    {
+     "label": "Select update file",
+     "screen": "firmwareupdate"
+    },
+    {
+     "label": "(Now:",
+     "value": "ALEXA LF 4.0)"
+    },
+    {
+     "label": "Licensed features",
+     "screen": "licenses"
+    }
+   ]
+  },
+  "p35": {
+   "title": "FRAME GRABS",
+   "rows": [
+    {
+     "label": "File format",
+     "value": "Jpeg",
+     "options": [
+      "Jpeg",
+      "Tiff",
+      "Dpx"
+     ]
+    },
+    {
+     "label": "Frame grab path",
+     "value": "MON OUT 1",
+     "options": [
+      "MON OUT 1",
+      "MON OUT 2",
+      "MON OUT 3",
+      "ARRIRAW"
+     ]
+    },
+    {
+     "label": "Compare grab 2 live image",
+     "screen": "comparegrab"
+    },
+    {
+     "label": "Compare options",
+     "target": "p36"
+    }
+   ]
+  },
+  "p36": {
+   "title": "COMPARE OPTIONS",
+   "rows": [
+    {
+     "label": "Compare mode",
+     "value": "Interleave",
+     "options": [
+      "Toggle",
+      "Interleave"
+     ]
+    },
+    {
+     "label": "Active on EVF",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Active on MON OUT 1",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Active on MON OUT 2",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Active on MON OUT 3",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    }
+   ]
+  },
+  "p37": {
+   "title": "SETUPS",
+   "rows": [
+    {
+     "label": "Save current setup",
+     "screen": "savesetup"
+    },
+    {
+     "label": "Load setup",
+     "screen": "loadsetup"
+    },
+    {
+     "label": "Load",
+     "target": "p38"
+    },
+    {
+     "label": "Factory reset",
+     "screen": "resetsetup"
+    }
+   ]
+  },
+  "p38": {
+   "title": "LOAD",
+   "rows": []
+  },
+  "p39": {
+   "title": "AUDIO OUT",
+   "rows": [
+    {
+     "label": "Options",
+     "target": "p40"
+    }
+   ]
+  },
+  "p40": {
+   "title": "OPTIONS",
+   "rows": [
+    {
+     "label": "Left out",
+     "value": "Channel 1",
+     "options": [
+      "Channel 1",
+      "Channel 2",
+      "Channel 1+2",
+      "None"
+     ]
+    },
+    {
+     "label": "Right out",
+     "value": "Channel 2",
+     "options": [
+      "Channel 1",
+      "Channel 2",
+      "Channel 1+2",
+      "None"
+     ]
+    },
+    {
+     "label": "Audio out level",
+     "value": "Manual",
+     "options": [
+      "Manual",
+      "Unity max."
+     ]
+    }
+   ]
+  },
+  "p41": {
+   "title": "AUDIO IN",
+   "rows": [
+    {
+     "label": "Options",
+     "target": "p42"
+    }
+   ]
+  },
+  "p42": {
+   "title": "OPTIONS",
+   "rows": [
+    {
+     "label": "Record",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Channel 1 level",
+     "value": "Unity",
+     "options": [
+      "Manual",
+      "Unity"
+     ]
+    },
+    {
+     "label": "Channel 2 level",
+     "value": "Unity",
+     "options": [
+      "Manual",
+      "Unity"
+     ]
+    },
+    {
+     "label": "Channel 1 source",
+     "value": "L in",
+     "options": [
+      "L in",
+      "R in"
+     ]
+    },
+    {
+     "label": "Channel 2 source",
+     "value": "R in",
+     "options": [
+      "L in",
+      "R in"
+     ]
+    },
+    {
+     "label": "Soundroll (=Tape)",
+     "value": ">"
+    }
+   ]
+  },
+  "p43": {
+   "title": "PLAY OPTIONS",
+   "rows": [
+    {
+     "label": "Clip end action",
+     "value": "Pause",
+     "options": [
+      "Pause",
+      "Loop"
+     ]
+    },
+    {
+     "label": "Show frame lines",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Status info on MON OUT",
+     "value": "On",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Peaking on MON OUT 1",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Peaking on MON OUT 2",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Peaking on MON OUT 3",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "label": "Peaking on EVF",
+     "value": "Off",
+     "options": [
+      "Off",
+      "On"
+     ]
+    }
+   ]
+  },
+  "p44": {
+   "title": "TIMECODE OPTIONS",
+   "rows": [
+    {
+     "label": "Source",
+     "value": "Int TC",
+     "options": [
+      "Int TC",
+      "Ext LTC"
+     ]
+    },
+    {
+     "label": "Mode",
+     "value": "Free Run",
+     "options": [
+      "Rec Run",
+      "Free Run"
+     ]
+    },
+    {
+     "label": "Generator",
+     "value": "Regen",
+     "options": [
+      "Regen",
+      "Jam Sync"
+     ]
+    },
+    {
+     "label": "User bit source",
+     "value": "Internal",
+     "options": [
+      "Internal",
+      "UB in Ext TC"
+     ]
+    }
+   ]
+  },
+  "p45": {
+   "title": "WRS",
+   "rows": [
+    {
+     "label": "WRS radio power",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "WRS radio channel",
+     "value": "0",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+     ]
+    },
+    {
+     "label": "WRS region",
+     "value": "Europe",
+     "options": [
+      "Japan",
+      "Europe",
+      "USA",
+      "South Korea",
+      "World"
+     ]
+    }
+   ]
+  },
+  "p46": {
+   "title": "LDA OPTIONS",
+   "rows": [
+    {
+     "label": "Inverse iris scale",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Inverse zoom scale",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Inverse focus scale",
+     "value": "Off",
+     "options": [
+      "On",
+      "Off"
+     ]
+    }
+   ]
+  },
+  "p47": {
+   "title": "LDS OPTIONS",
+   "rows": [
+    {
+     "label": "Lens distance unit",
+     "value": "Default Unit",
+     "options": [
+      "Metric",
+      "Imperial",
+      "Default Unit"
+     ]
+    },
+    {
+     "label": "Circle of confusion",
+     "value": "0.025mm",
+     "options": [
+      "0.013mm",
+      "0.025mm",
+      "0.035mm",
+      "0.050mm"
+     ]
+    },
+    {
+     "label": "LDS mount",
+     "value": "On",
+     "options": [
+      "On",
+      "Off"
+     ]
+    },
+    {
+     "label": "Lens squeeze factor",
+     "value": "1.0>"
+    }
+   ]
+  },
+  "p48": {
+   "title": "SDI FPS",
+   "rows": [
+    {
+     "label": "MON OUT 1"
+    },
+    {
+     "label": "MON OUT 2"
+    },
+    {
+     "label": "MON OUT 3"
+    }
+   ]
+  }
+ }
+}

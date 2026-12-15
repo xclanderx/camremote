@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.log
+# generado al compilar (los instaladores se publican como «releases», no como código)
+build/
+dist/
+*.spec
+# cosas de este ordenador
+.claude/launch.json
+.claude/settings.local.json
+# perfiles de cámaras: pueden llevar contraseñas
+cameras.json
+!camremote/data/cameras.json

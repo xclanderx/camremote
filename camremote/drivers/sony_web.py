@@ -263,11 +263,14 @@ class SonyWebDriver(CameraDriver):
         self.traffic.write("--", f"conectando a {self.base}")
         self._failures, self._polls = 0, 0
         self.values = {}
+        self.tc_clock.reset()
         try:
             self._open_channel()
             state_keys = [v for n, v in self.p["keys"].items()
                           if n != "keepalive" and not n.endswith("_list")]
+            before = time.monotonic()
             self.values = self._read_supported(state_keys)
+            self._observe_clock(before, time.monotonic())
             self.known = list(self.values)
             if not self.known:
                 raise ConnectionError("La cámara no ha devuelto ninguna propiedad por el canal de control.")
@@ -348,7 +351,9 @@ class SonyWebDriver(CameraDriver):
         try:
             if not self.client:
                 self._open_channel()
+            before = time.monotonic()
             self.values.update(self._read_supported(self.known))
+            self._observe_clock(before, time.monotonic())
             self._polls += 1
             if self._polls % self.SLOW_EVERY == 0:
                 self._read_slow()
@@ -361,6 +366,14 @@ class SonyWebDriver(CameraDriver):
             return
         self._failures = 0
         self._publish()
+
+    def _observe_clock(self, before: float, after: float) -> None:
+        """Alimenta el reloj de time code (el que usa la pantalla para enseñar todas las cámaras a la vez)."""
+        text = self._value("timecode")
+        match = self._TC.match(text) if isinstance(text, str) else None
+        if match:
+            h, m, s, _ = (int(g) for g in match.groups())
+            self.tc_clock.observe(h * 3600 + m * 60 + s, before, after)
 
     # ------------------------------------------------------------ lectura
     def _value(self, name: str) -> Any:

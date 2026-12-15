@@ -160,6 +160,21 @@ class TestSonyTimecode(unittest.TestCase):
             d.prepare_timecode((1, 2, 3, 4))
         self.assertEqual(calls, [("x:tc_mode", "2")])
 
+    def test_polling_feeds_the_clock_that_aligns_cameras(self):
+        d = self.driver()
+        d.client, d._failures, d._polls, d.known = object(), 0, 0, [d.key("timecode")]
+        d.SLOW_EVERY = 10 ** 6
+        d.disconnect = lambda: None
+        seconds = iter([100.0, 101.2, 102.4])
+        for _ in range(3):
+            clock_now = next(seconds)
+            d.values[d.key("timecode")] = {"main": "00:01:%02d:05" % int(clock_now - 40)}
+            with mock.patch.object(d, "_read_supported", lambda keys: {}), mock.patch.object(d, "_publish", create=True), \
+                    mock.patch.object(sony_web.time, "monotonic", lambda c=clock_now: c):
+                d.poll()
+        self.assertIsNotNone(d.tc_clock.offset)
+        self.assertEqual(d.tc_clock.text(102.4), "00:01:62"[:0] + "00:02:02")
+
     def test_refuses_while_recording(self):
         d = self.driver()
         d.values[d.key("rec")] = {"main": "Recording"}

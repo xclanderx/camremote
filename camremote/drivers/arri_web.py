@@ -594,6 +594,8 @@ class ArriWebDriver(CameraDriver):
 
     def display(self, name: str) -> str | None:
         """Valor de una variable como lo pinta la cámara (para las filas de solo lectura de su menú)."""
+        if name.startswith("@"):
+            return self._composite(name)
         entry = self.vars.get(name)
         if not entry or re.search("password|passwd", name, re.I):
             return None
@@ -610,6 +612,35 @@ class ArriWebDriver(CameraDriver):
         if number is None:
             return None
         return f"{number:.2f}".rstrip("0").rstrip(".") if isinstance(number, float) else str(number)
+
+    def _composite(self, name: str) -> str | None:
+        """Textos de Lens Info que la web arma con varias variables (contrastados con una ALEXA 35 con un
+        Supreme Prime 85 montado: «/i lens», «85.0mm», «∞», «T 1.4» + «5/10», «-» en lo que no tiene)."""
+        def text(var: str) -> str:
+            v = self._raw(var)
+            return v.strip() if isinstance(v, str) else ""
+
+        mounted = bool(text("LensName") or text("LensSerialNumberString") or text("LDAActiveSerialNo"))
+        if name == "@LensType":
+            parts = [p for p in (text(v) for v in ("LDAActiveVendor", "LDAActiveModel", "LDAActiveScaleClass")) if p]
+            return "  ".join(parts) if parts else ("/i lens" if mounted else None)
+        if not mounted:
+            return None
+        if name == "@Extender":
+            return text("LDSConverterDescrShort") or "-"
+        if name == "@Diopter":  # con filtro o dioptría pone su nombre, que solo la cámara sabe formatear
+            return "-" if not text("DiopterFilename") and not _number(self._raw("FrontDiopterPowerValue")) else None
+        if name == "@FocalLength":
+            zoom = _number(self._raw("LDSZoomValue"))
+            return f"{zoom / 1000:.1f}mm" if zoom else "-"
+        if name == "@Focus":
+            return "∞" if _number(self._raw("LDSFocusValueFeet")) == -1 else None  # el resto, solo en la cámara
+        if name == "@Iris":
+            full, sub = self.display("LDSIrisFullStops"), _number(self._raw("LDSIrisSubStops"))
+            if not full or full == "Invalid":
+                return "-"
+            return f"{full} {sub}/10" if sub else full
+        return None
 
     def info(self) -> list[tuple[str, list[tuple[str, str]]]]:
         """Datos de solo lectura tal como los declara la cámara (solo los que tienen valor)."""

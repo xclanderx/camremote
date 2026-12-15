@@ -1,5 +1,5 @@
 {
- "_source": "Web de control de una ALEXA 35, 2026-12-10 · variables de filas de solo texto leídas de los controladores de la web (2026-12-15) · filas de Lens Info con las variables de su controlador (nombre, número de serie, extensor)",
+ "_source": "Web de control de una ALEXA 35, 2026-12-10 · variables de filas de solo texto leídas de los controladores de la web (2026-12-15) · filas de Lens Info con las variables de su controlador (contrastadas con una ALEXA 35 con objetivo montado)",
  "root": "000_Menu_root",
  "pages": {
   "000_Menu_root": {
@@ -965,10 +965,9 @@
      "cmd": "",
      "push": "",
      "vars": [
-      "LDAActiveVendor",
-      "LDAActiveModel",
-      "LDAActiveScaleClass"
-     ]
+      "@LensType"
+     ],
+     "first": true
     },
     {
      "label": "Model",
@@ -994,28 +993,43 @@
      "cmd": "",
      "push": "",
      "vars": [
-      "LDSConverterDescrShort"
+      "@Extender"
      ],
      "first": true
     },
     {
      "label": "Filter/Diopter",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "vars": [
+      "@Diopter"
+     ],
+     "first": true
     },
     {
      "label": "Focal Length",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "vars": [
+      "@FocalLength"
+     ],
+     "first": true
     },
     {
      "label": "Focus",
      "cmd": "",
-     "push": ""
+     "push": "",
+     "vars": [
+      "@Focus"
+     ],
+     "first": true
     },
     {
      "label": "Iris",
-     "var": "LDSIrisFullStops"
+     "vars": [
+      "@Iris"
+     ],
+     "first": true
     }
    ]
   },

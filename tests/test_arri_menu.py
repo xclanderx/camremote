@@ -98,6 +98,27 @@ class RowsFollowTheCamera(unittest.TestCase):
         self.assertEqual(value({"vars": ["LensName", "LDAActiveModel"], "first": True}), "S7/i")
         self.assertEqual(value({"vars": ["LensName"]}), "")
 
+    def test_lens_info_texts_match_the_web_of_a_camera_with_a_lens(self):
+        from camremote.drivers.arri_web import ArriWebDriver
+        d = ArriWebDriver.__new__(ArriWebDriver)
+        d.vars = {k: {"value": v} for k, v in {
+            "LensName": "Supreme Prime 85/T1.5", "LensSerialNumberString": "Z50098503", "LDAActiveVendor": "",
+            "LDAActiveModel": "", "LDAActiveScaleClass": "", "LDSConverterDescrShort": "", "DiopterFilename": "",
+            "FrontDiopterPowerValue": 0, "LDSZoomValue": 85000, "LDSFocusValueFeet": -1, "LDSIrisSubStops": 5}.items()}
+        d.display = lambda name, real=d.display: "T 1.4" if name == "LDSIrisFullStops" else real(name)
+        d._meta = None
+        d.vars["LDSIrisFullStops"] = {"value": 3}
+        got = {n: d._composite(n) for n in ("@LensType", "@Extender", "@Diopter", "@FocalLength", "@Focus", "@Iris")}
+        self.assertEqual(got, {"@LensType": "/i lens", "@Extender": "-", "@Diopter": "-", "@FocalLength": "85.0mm",
+                               "@Focus": "∞", "@Iris": "T 1.4 5/10"})
+        d.vars["LDAActiveVendor"], d.vars["LDAActiveModel"] = {"value": "Cooke"}, {"value": "S7/i"}
+        self.assertEqual(d._composite("@LensType"), "Cooke  S7/i")
+        d.vars["LDSFocusValueFeet"] = {"value": 12}
+        self.assertIsNone(d._composite("@Focus"))  # solo con valores que se han visto en la web
+        for var in ("LensName", "LensSerialNumberString"):
+            d.vars[var] = {"value": ""}
+        self.assertIsNone(d._composite("@FocalLength"))  # sin objetivo no hay nada que enseñar
+
     def test_ptp_and_lens_info_rows_are_bound(self):
         rows = {(p["title"], r["label"]): r for p in load_menu("alexa35")["pages"].values() for r in p["rows"]}
         self.assertEqual(rows[("PTP", "Status")]["var"], "PTPStatus")
